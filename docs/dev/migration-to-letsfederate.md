@@ -7,12 +7,61 @@ history).
 
 > **Snapshot first — belt and suspenders.** Before anything destructive:
 > ```bash
+> git fetch --prune origin                                                  # make refs/remotes current first
 > git bundle create ../fedmgr-full-history-$(date +%Y%m%d).bundle --all   # every branch + tag, restorable
+> git bundle verify ../fedmgr-full-history-$(date +%Y%m%d).bundle
 > tar --exclude=node_modules --exclude='**/dist' -czf ../fedmgr-tree-$(date +%Y%m%d).tar.gz .
 > ```
 > The `.bundle` preserves the entire history (all branches/tags) in one file you
 > can `git clone` from later; the tarball is the working tree. Keep both off the
 > box.
+>
+> **Make a fresh bundle before any delete.** As of 2026-11-12 no bundle existed
+> on disk. One made earlier does not count: cut a new one on the day of the
+> prune, after the fetch, so it holds every remote branch you are about to
+> delete. No `git push --delete` runs until that day's bundle exists and
+> verifies.
+
+## Order of operations (decided 2026-11-12)
+
+**Transfer to `letsfederate` first, then merge to `main`.** The original order
+in this file was merge first (§1), then move (§4). That order is reversed. The
+sections below keep their numbers, but run them in this order:
+
+1. **Fresh bundle** (above).
+2. **§4 Transfer** `teamktown/fedmgr` → `letsfederate` (re-auth `gh` first,
+   because the old token is dead). A transfer is a rename, not a push, so no
+   workflow fires and nothing releases. The unmerged working branch moves
+   with the repo.
+3. **Re-point the local remote** to `letsfederate/fedmgr`. The private
+   workbench stays where it is.
+4. **§5 release-gating items, before any merge:** `NPM_TOKEN` in the new org,
+   `@letsfederate` npm scope publish rights, branch protection and tag
+   protection on `main`.
+5. **§1 Fast-forward merge to `main`** and push. That push is the first
+   release, and it comes from `letsfederate`, so its provenance matches
+   `package.json`.
+6. **§2–3 Branch triage and prune** can run before or after the transfer,
+   because branches move with the repo. The one fixed rule: the working branch
+   is deleted only after step 5 has landed it on `main`.
+
+**Why merging on teamktown first does not work:** `release.yml` fires on any
+push to `main`, so a fast-forward on teamktown starts the first npm publish
+from the old org. Every package already declares `repository` as
+`letsfederate/fedmgr` and publishes with `--provenance`. npm checks that URL
+against the repo the OIDC token came from, so a teamktown publish would fail
+that check or attest the wrong origin. semantic-release also pushes tags and
+changelog commits as it runs, so a failed matrix can leave `main`
+half-released before the move. Suppressing the release is not needed. Moving
+first removes the problem.
+
+**Host note (2026-12-06):** the 2026-11-12 plan was to run the bundle, prune,
+transfer and merge from the old vagrant VM before switching hosts. That did not
+happen. The repo moved to ha5 first (rsync, 2026-12-06), so all of the above
+now runs from ha5. Before the merge, ha5 must reproduce a green local test
+run. It does as of 2026-12-06, but only with `npm ci --ignore-scripts` plus a
+targeted rebuild, because ha5 has no C toolchain for the `pkcs11js` native
+build.
 
 ## 0. Split out the personal workbench (before anything moves)
 
@@ -38,28 +87,40 @@ Do this split *before* the org move so nothing personal rides along.
       (`npm run docs`), read-only, loopback-bound, its one dependency
       (`marked`, exact-pinned) provenance-verified and covered by the SSC gate.
 
-## 1. Land the work on `main`
+## 1. Land the work on `main` (only after §4 and the §5 release-gating items)
 
 All current work lives on `codex/refactor-docker-compose-for-trust-anchor-implementation`
-— **91 commits ahead of `main`, 0 behind** (a clean fast-forward). This is the
-"great work"; it becomes `main`.
+— **99 commits ahead of `main`, 0 behind** (a clean fast-forward; recounted
+2026-11-12, still 99 at `45feb02` on 2026-12-06). This is the "great work"; it
+becomes `main`.
 
 ```bash
+# origin must already point at letsfederate/fedmgr (§4)
 git checkout main
 git merge --ff-only codex/refactor-docker-compose-for-trust-anchor-implementation
-git push origin main     # ⚠️ this triggers release.yml → the FIRST npm publish. See §4.
+git push origin main     # ⚠️ this triggers release.yml → the FIRST npm publish, from letsfederate.
 ```
 
-Do **not** squash the 91 commits — they are the provenance trail (each records
+Do **not** squash the 99 commits — they are the provenance trail (each records
 what was verified and how), which is load-bearing for a trust project.
 
-## 2. Branch triage (assessed 2026-07-13)
+## 2. Branch triage (assessed 2026-07-13, re-verified 2026-11-12)
+
+Re-checked against the remote on 2026-11-12: 20 remote refs, and every verdict
+below still holds. All 105 paths unique to `feat/uplift-tdd` are the old
+monolith tree (`src/`, `scripts/`, `server.js`). That content was moved and
+consolidated, not lost. Its commit messages still record the increment E/F
+work, the HSM test fixes and the security remediation, so it gets a tag rather
+than a plain delete. Pruning rewrites nothing: every merged commit stays
+reachable from `main` with its SHA intact. **Before running §3, run
+`git fetch --prune` and re-check this table**, because new branches may have
+appeared since.
 
 Ages relative to `main` (2025-10-21). "ahead/behind" = commits vs `main`.
 
 | Branch | ahead | behind | Verdict | Why |
 |---|---:|---:|---|---|
-| `codex/refactor-docker-compose-for-trust-anchor-implementation` | 91 | 0 | **→ becomes `main`** | all current work; the merge above |
+| `codex/refactor-docker-compose-for-trust-anchor-implementation` | 99 | 0 | **→ becomes `main`** | all current work; the merge above |
 | `feat/uplift-tdd` | 17 | 0 | **archive as tag, delete** | original lineage of the increment/TDD work — its every "unique" file (fedmgr-cli, examples/lab, monolith Dockerfiles, validate-url.ts, the OIDF skill doc) was **renamed/moved/consolidated** by our restructure; content is superseded, not lost. Verified by tree-diff. |
 | `feat-v0.8.1-improved-secrets` | 1 | 2 | **delete** | the 1 unique commit adds an **empty** `.vscode/mcp.json.example` — no content |
 | `coderabbitai/docstrings/WAdH…` | 1 | 79 | **delete** | docstrings on `src/server/mcp-server.js` — the deleted monolith; file no longer exists |
@@ -78,8 +139,13 @@ legacy markers, and — optionally — `feat-v0.8.0`); **delete the other ~14**.
 
 Archive the branches worth remembering as annotated tags (immutable, cheap,
 out of the branch list), then delete every merged/superseded branch.
+**Prerequisite: a fresh, verified bundle from the same day (see the top of
+this file).**
 
 ```bash
+# Must list today's bundle and say "okay". If it doesn't, stop here.
+git bundle verify ../fedmgr-full-history-$(date +%Y%m%d).bundle
+
 # Archive lineage + version markers as annotated tags
 git tag -a archive/uplift-tdd     origin/feat/uplift-tdd                     -m "Archived: original increment/TDD lineage (superseded by the 2026-07 restructure)"
 git tag -a v0.0.1-legacy          origin/v0.0.1-legacy-websocket-no-packaging -m "Legacy: websocket, no packaging"
@@ -100,27 +166,43 @@ for b in \
   codex/update-loadregistry-to-write-missing-file \
   cpdev-roobuilding cpdev-roo-dockerbuild \
   feat-refactor-dockercompose-mcp feat-update-to-oidc-server-mock-for-OP \
-  v0.0.1-legacy-websocket-no-packaging v0.0.5-legacy-npm-compose-demo \
-  codex/refactor-docker-compose-for-trust-anchor-implementation ; do
+  v0.0.1-legacy-websocket-no-packaging v0.0.5-legacy-npm-compose-demo ; do
   git push origin --delete "$b"
 done
+
+# The working branch goes LAST and separately: only once §1 has landed it on main.
+git merge-base --is-ancestor origin/codex/refactor-docker-compose-for-trust-anchor-implementation origin/main \
+  && git push origin --delete codex/refactor-docker-compose-for-trust-anchor-implementation
 ```
 
 Result: `main` + a handful of `archive/*` and `v*-legacy` tags. Clean.
 
-## 4. The org move
+## 4. The org move (runs before §1)
 
 Two ways; pick by whether commit history matters (for a trust project, it does).
 
-**Option A — GitHub transfer (recommended, keeps everything).**
+**Option A — GitHub transfer (decided 2026-11-12; keeps everything).**
 Repo → Settings → *Transfer ownership* → `letsfederate`. GitHub moves history,
-tags, issues, PRs, and sets up a redirect from the old URL. Then locally:
-`git remote set-url origin https://github.com/letsfederate/fedmgr`.
+every branch and tag, issues, PRs, and sets up a redirect from the old URL. No
+SHA changes, because the hosting URL is not part of a commit's identity. Then
+locally: `git remote set-url origin https://github.com/letsfederate/fedmgr`.
+Check afterward: Actions secrets, deploy keys, webhooks and collaborator
+access do not reliably carry over (see §5). GHCR packages already pushed to
+`ghcr.io/teamktown` stay there.
+
+**Not a fork.** A fork leaves a permanent "forked from teamktown/fedmgr"
+parent link, which needs GitHub support to detach. It also disables Actions by
+default, leaves secrets, issues and PRs behind, and gives no redirect.
+
+Note: none of the 99 commits are signed (checked 2026-11-12), so authorship
+rests on git metadata only. If you want signed commits, turn on SSH/GPG
+signing before the first release from `letsfederate`. Do not re-sign the
+existing commits, because that rewrites them.
 
 **Option B — Fresh repo from the snapshot (clean slate, loses history).**
 Create empty `letsfederate/fedmgr`, then from the tarball tree:
 `git init && git add -A && git commit -m "chore: import fedmgr" && git push`.
-Only choose this if you deliberately want to drop the 91-commit provenance —
+Only choose this if you deliberately want to drop the 99-commit provenance —
 the `.bundle` from the snapshot step still preserves it out-of-band.
 
 Either way, the URL rewrite in manifests/docs is already done (commit
