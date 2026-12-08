@@ -1,0 +1,86 @@
+{
+  "id": "dadm-req",
+  "version": 1,
+  "applies_to_impact_level": "I",
+  "impact_bands": [
+    {
+      "level": "I",
+      "n": 1,
+      "min_pct": 0,
+      "max_pct": 25
+    },
+    {
+      "level": "II",
+      "n": 2,
+      "min_pct": 26,
+      "max_pct": 50
+    },
+    {
+      "level": "III",
+      "n": 3,
+      "min_pct": 51,
+      "max_pct": 75
+    },
+    {
+      "level": "IV",
+      "n": 4,
+      "min_pct": 76,
+      "max_pct": 100
+    }
+  ],
+  "mitigation_rule": {
+    "threshold_pct": 80,
+    "deduction_pct": 15,
+    "applies_to": "raw impact score"
+  },
+  "controls": [
+    {
+      "id": "notice",
+      "mark_type": "https://localhost:9445/gc/dadm-req/v1/controls/notice",
+      "requirement": "Plain language notice posted through all service delivery channels in use (Internet, in person, mail or telephone).",
+      "source": "AIA results, Section 2 'Requirements Specific to Impact Level 1' (derived from DADM Appendix C)"
+    },
+    {
+      "id": "explanation.published",
+      "mark_type": "https://localhost:9445/gc/dadm-req/v1/controls/explanation.published",
+      "requirement": "The level I explanation is published.",
+      "source": "AIA results, Section 2 'Requirements Specific to Impact Level 1' (derived from DADM Appendix C)"
+    },
+    {
+      "id": "explanation.decision_specific",
+      "mark_type": "https://localhost:9445/gc/dadm-req/v1/controls/explanation.decision_specific",
+      "requirement": "A more detailed, meaningful, plain-language explanation is provided to the client with any decision that results in the denial of a benefit or service or involves a regulatory action, with a link to the published level I explanation.",
+      "source": "AIA results, Section 2 'Requirements Specific to Impact Level 1' (derived from DADM Appendix C)"
+    },
+    {
+      "id": "peer_review",
+      "mark_type": "https://localhost:9445/gc/dadm-req/v1/controls/peer_review",
+      "requirement": "Consult at least one qualified expert (government institution, post-secondary faculty, relevant NGO researchers, specialised contracted vendor, or a TBS-specified advisory board) and publish the complete review or a plain-language summary on a GC website.",
+      "source": "AIA results, Section 2 'Requirements Specific to Impact Level 1' (derived from DADM Appendix C)"
+    },
+    {
+      "id": "gba_plus",
+      "mark_type": "https://localhost:9445/gc/dadm-req/v1/controls/gba_plus",
+      "requirement": "GBA Plus consulted with the department's diversity and inclusion experts, assessing impacts on different population groups and detailing planned or existing measures to address identified risks.",
+      "source": "AIA results, Section 2 'Requirements Specific to Impact Level 1' (derived from DADM Appendix C)"
+    },
+    {
+      "id": "training",
+      "mark_type": "https://localhost:9445/gc/dadm-req/v1/controls/training",
+      "requirement": "Role-based training on how to appropriately use and explain the functionalities of the automated decision system, at a high level.",
+      "source": "AIA results, Section 2 'Requirements Specific to Impact Level 1' (derived from DADM Appendix C)"
+    },
+    {
+      "id": "human_involvement",
+      "mark_type": "https://localhost:9445/gc/dadm-req/v1/controls/human_involvement",
+      "requirement": "The system may make decisions and assessments without direct human involvement; humans are involved in system quality assurance and can intervene in decisions where appropriate.",
+      "source": "AIA results, Section 2 'Requirements Specific to Impact Level 1' (derived from DADM Appendix C)"
+    },
+    {
+      "id": "approval",
+      "mark_type": "https://localhost:9445/gc/dadm-req/v1/controls/approval",
+      "requirement": "Approval for the system to operate: assistant deputy minister responsible for the program.",
+      "source": "AIA results, Section 2 'Requirements Specific to Impact Level 1' (derived from DADM Appendix C)"
+    }
+  ]
+}

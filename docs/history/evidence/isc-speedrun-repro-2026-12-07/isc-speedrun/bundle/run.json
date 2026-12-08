@@ -1,0 +1,30 @@
+{
+  "as_of": "2026-12-08T04:27:42.059Z",
+  "commit": "6cae21b93306fde1187fcbef31c0cfc10cc8cc09",
+  "gc_anchor": {
+    "entity_id": "https://localhost:9445/gc",
+    "jwk_thumbprint": "cUv_-HKCB2rg9ICdRs6lgnSoow0GsZxs8gNUwerpd1c"
+  },
+  "lab_ta": {
+    "entity_id": "https://localhost:9443",
+    "jwk_thumbprint": "JTYw9CRMptZlpIGDNzXRj699o3HVUFuBORM5YGGYtxw"
+  },
+  "lab_tmi": "https://localhost:9444",
+  "aiva": {
+    "ai_register_id": "2526-PSPC-SPAC-007",
+    "entity_id": "https://localhost:9445/gc/org/pspc-spac/ai/2526-PSPC-SPAC-007"
+  },
+  "roles": {
+    "assessor": "https://localhost:9445/gc/roles/assessor",
+    "reviewer": "https://localhost:9445/gc/roles/reviewer"
+  },
+  "ledger_head": "03fa94203a348ae682403a26e23310c46a353b64a34b0954125cc61ffd24f844",
+  "expect": {
+    "records": 412,
+    "orgs": 43,
+    "unable_to_determine": 142,
+    "v1_marks": 4,
+    "v2_marks": 3,
+    "tamper_detected_at": 5
+  }
+}

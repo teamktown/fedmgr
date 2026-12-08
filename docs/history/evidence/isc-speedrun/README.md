@@ -65,7 +65,9 @@ second compose project (`COMPOSE_PROJECT_NAME=isccheck`) with new volumes and ne
 - `run.mjs` passed 7/7, taking 79 s; 74 s of that was the first run's lab reconfiguration.
 - `verify.mjs` passed 42/42 on the new bundle.
 
-Rootless Docker works. That clone run found and fixed a key-generation permission bug in `up.sh`. On its first run the script applies `deploy/lab/docker-compose.isc-speedrun.yml`, which
+Rootless Docker works. That clone run found and fixed a key-generation permission bug in `up.sh`.
+Its full output is preserved, with its own pinned keys, in
+[`../isc-speedrun-repro-2026-12-07/`](../isc-speedrun-repro-2026-12-07/). On its first run the script applies `deploy/lab/docker-compose.isc-speedrun.yml`, which
 lets the lab trust anchor authorize the lab TMI for the dadm-req mark types.
 
 ## Inputs (not copied into this repo)

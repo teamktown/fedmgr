@@ -13,4 +13,4 @@ useDefault = true
 [[allowlists]]
 description = "ISC speed-run evidence: public signed OIDF statements / trust marks (JWS)"
 targetRules = ["jwt"]
-paths = ['''^docs/history/evidence/isc-speedrun/''']
+paths = ['''^docs/history/evidence/isc-speedrun(-repro-[0-9-]+)?/''']

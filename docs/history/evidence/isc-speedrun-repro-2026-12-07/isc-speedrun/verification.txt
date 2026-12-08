@@ -1,0 +1,73 @@
+
+0. Bundle integrity (MANIFEST.sha256)
+  ✓ all 17 listed files present and unmodified
+
+1. Pinned trust anchors — compare these with the published thumbprints
+  ✓ GC anchor https://localhost:9445/gc — cUv_-HKCB2rg9ICdRs6lgnSoow0GsZxs8gNUwerpd1c
+  ✓ lab TA https://localhost:9443 — JTYw9CRMptZlpIGDNzXRj699o3HVUFuBORM5YGGYtxw
+  (verifying as of 2026-12-08T04:27:42.059Z; run commit 6cae21b93306)
+
+2. GC AI Register federation (step 1)
+  ✓ 412 record entities, 43 org intermediates — 412 / 43
+  ✓ every record chain VALID (record → org intermediate → pinned GC anchor) — 412/412
+  ✓ unable_to_determine count recomputed from the SIGNED subordinate records — 142
+  ✓ assessor role entity chains to the GC anchor
+  ✓ reviewer role entity chains to the GC anchor
+
+3. Requirement sets dadm-req v1 / v2 (steps 2, 6)
+  ✓ v1 signed by the pinned GC anchor
+  ✓ v2 signed by the pinned GC anchor
+  ✓ readable dadm-req-v1.json equals the signed payload
+  ✓ readable dadm-req-v2.json equals the signed payload
+  ✓ v2 supersedes exactly the published v1 (digest link)
+  ✓ v2 is labelled a simulated amendment
+  ✓ exactly one control text changed in v2 — training
+
+4. Signed hash-chained ledger (steps 2–6)
+  ✓ ledger verifies (hash links, ES512 signatures, actor keys resolved through the GC federation) — 23 entries
+  ✓ ledger head matches the head recorded at run time — 03fa94203a348ae682403a26e23310c46a353b64a34b0954125cc61ffd24f844
+  ✓ tampered copy is rejected at the tampered entry — seq 5: signature invalid for actor https://localhost:9445/gc/roles/assessor: ERR_JWS_SIGNATURE_VERIFICATION_FAILED
+
+5. Assessment, reviewer override, reassessment (steps 3, 4, 6)
+  ✓ assessment and reassessment signed by the assessor role
+  ✓ readable assessment-v1.json / reassessment-v2.json equal the signed payloads
+  ✓ assessment digest equals the ledger record
+  ✓ reassessment digest equals the ledger record
+  ✓ reassessment links to the original (id + digest); original kept
+  ✓ assessment is bound to the AIVA register entity
+  ✓ impact level recomputed from the signed scores + v1 bands equals the published level — 34/167, mitigation 60/77 → I
+  ✓ every v1 finding is in the ledger with the same outcome — 8 findings
+  ✓ reviewer override signed by the reviewer role, with annotation — notice: partially_met → met
+  ✓ recomputed v1→v2 diff equals the diff recorded in the ledger — training: met → partially_met
+  ✓ mismatches carried: register status vs AIA phase
+
+6. Trust marks (steps 5, 6)
+  ✓ v1 notice — issuer https://localhost:9444 → https://localhost:9443, ledger seq 13
+  ✓ v1 explanation.published — issuer https://localhost:9444 → https://localhost:9443, ledger seq 14
+  ✓ v1 training — issuer https://localhost:9444 → https://localhost:9443, ledger seq 15
+  ✓ v1 human_involvement — issuer https://localhost:9444 → https://localhost:9443, ledger seq 16
+  ✓ v2 notice — issuer https://localhost:9444 → https://localhost:9443, ledger seq 20
+  ✓ v2 explanation.published — issuer https://localhost:9444 → https://localhost:9443, ledger seq 21
+  ✓ v2 human_involvement — issuer https://localhost:9444 → https://localhost:9443, ledger seq 22
+  ✓ mark counts match the run — v1 4, v2 3
+  ✓ reviewer approval precedes every v2 mark in the ledger — approval at seq 19
+  ✓ no v2 mark for the amended control (training)
+
+7. Waypoint admission replay (policy layer; chain validity from section 2)
+  ✓ v1 published, v1 marks held → ADMIT
+  ✓ v2 published, only v1 marks held → REFUSE — required trust mark https://localhost:9445/gc/dadm-req/v2/controls/human_involvement is not advertised
+  ✓ v2 published, v2 marks issued after approval → ADMIT
+
+| Check | Result | Passed |
+|---|---|---|
+| 0. Bundle integrity (MANIFEST.sha256) | PASS | 1/1 |
+| 1. Pinned trust anchors — compare these with the published thumbprints | PASS | 2/2 |
+| 2. GC AI Register federation (step 1) | PASS | 5/5 |
+| 3. Requirement sets dadm-req v1 / v2 (steps 2, 6) | PASS | 7/7 |
+| 4. Signed hash-chained ledger (steps 2–6) | PASS | 3/3 |
+| 5. Assessment, reviewer override, reassessment (steps 3, 4, 6) | PASS | 11/11 |
+| 6. Trust marks (steps 5, 6) | PASS | 10/10 |
+| 7. Waypoint admission replay (policy layer; chain validity from section 2) | PASS | 3/3 |
+| **Total** | **PASS** | 42/42 |
+
+Offline: 2093 federation documents served from the bundle, 0 network requests.
