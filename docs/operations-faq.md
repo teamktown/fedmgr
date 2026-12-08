@@ -104,7 +104,8 @@ install`) and verify with `npm ls <pkg>`.
 The tar 6→7 lesson: fastembed's tar usage only executes at model-download time
 — no test exercised it. Rule: **test suite ≠ risk path.** Identify the actual
 runtime path the change affects and run it for real (we downloaded the model
-and embedded). See also `scripts/patch-fastembed.cjs` for the surviving shim.
+and embedded). The tar shim that lesson needed (`scripts/patch-fastembed.cjs`)
+was retired in 2026-12 when fastembed 2.1.1 dropped its tar dependency.
 
 **Q: Random `SyntaxError: Invalid or unexpected token` deep inside node_modules.**
 Disk-full (ENOSPC) NUL-corrupts files; `npm install` won't refetch (versions

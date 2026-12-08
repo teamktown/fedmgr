@@ -28,7 +28,7 @@
     "@letsfederate/fedmgr-mcp": "*",
     "@letsfederate/kms": "*",
     "@letsfederate/oidf-verify": "*",
-    "@modelcontextprotocol/sdk": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@opentelemetry/api": "^1.9.1",
     "express": "^4.19.2",
     "jose": "^6.2.8"

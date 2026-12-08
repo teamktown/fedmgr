@@ -45,4 +45,6 @@ COPY scripts/docker-pkcs11-entrypoint.sh /usr/local/bin/docker-pkcs11-entrypoint
 RUN chmod +x /usr/local/bin/docker-pkcs11-entrypoint.sh
 
 WORKDIR /app/packages/kms
+# Run unprivileged: the entrypoint writes its SoftHSM2 config and tokens under /tmp.
+USER node
 ENTRYPOINT ["/usr/local/bin/docker-pkcs11-entrypoint.sh"]

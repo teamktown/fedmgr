@@ -28,7 +28,7 @@
     "@letsfederate/kms": "*",
     "@letsfederate/oidf-verify": "*",
     "@letsfederate/ta-server": "*",
-    "@modelcontextprotocol/sdk": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@opentelemetry/api": "^1.9.1",
     "commander": "^12.0.0",
     "jose": "^6.2.8"

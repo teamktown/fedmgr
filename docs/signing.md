@@ -220,7 +220,7 @@ If `TMI_PRIV_JWE` is not set, the containers workflow skips trustmark issuance
 
 ## 7. Commit Convention → Semantic Versioning
 
-Semantic release reads conventional commits to determine version bumps.
+release-please reads conventional commits to determine version bumps.
 Write commits as:
 
 | Commit prefix | Bump | Example |
@@ -233,19 +233,20 @@ Write commits as:
 ### Release flow
 
 ```
-commit to main
+PR squash-merged to main
     ↓
-CI passes (ci.yml)
+release.yml runs release-please
+    ↓ (if a version bump is due)
+  - release PR opened/updated: package.json versions + CHANGELOG.md
     ↓
-release.yml runs semantic-release per package
-    ↓ (if version bump detected)
-  - CHANGELOG.md updated
-  - package.json version bumped
+release PR merged (this is the release decision)
+    ↓
   - git tag pushed: @letsfederate/kms@1.2.3
-  - npm publish (with provenance)
   - GitHub Release created
+  - npm publish (with provenance), libraries first, then the CLI
     ↓
-containers.yml triggers on tag
+containers.yml, on a @letsfederate/ta-server@* or tmi-server@* tag,
+or run by hand (release-please does not version the services yet)
     ↓
   - Docker build (linux/amd64 + linux/arm64)
   - Trivy scan

@@ -29,11 +29,12 @@ New to the codebase? Read **[docs/README.md](docs/README.md)** (the index) and
    release).
 3. **Open a PR into `main`.** CI must pass — build, `npm test`, the repo-
    structure guards, and the SSC security gate (zero HIGH/CRITICAL).
-4. **Squash-merge** once approved; the PR title becomes the release commit.
+4. **Squash-merge** once approved; the PR title becomes the commit that
+   release-please reads for the changelog and version bump.
 
-`main` is protected and **publishing** — a merge to `main` triggers a
-semantic-release npm publish. The full rules (branch protection, the merge=release
-interaction, the release train) are in
+`main` is protected. Merging to `main` does not publish by itself: release-please
+keeps a **release PR** open, and merging that release PR tags and publishes to
+npm. The full rules (branch protection, the release PR, the token it needs) are in
 **[docs/dev/branching.md](docs/dev/branching.md)**. Read it before your first PR.
 
 ## Bars every change must clear

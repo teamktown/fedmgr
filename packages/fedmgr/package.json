@@ -39,10 +39,10 @@
     "pretest": "npm run build --silent"
   },
   "dependencies": {
-    "@letsfederate/kms": "*",
-    "@letsfederate/obs": "*",
-    "@letsfederate/oidf-verify": "*",
-    "@letsfederate/ssc-attest": "*",
+    "@letsfederate/kms": "^0.0.1",
+    "@letsfederate/obs": "^0.0.1",
+    "@letsfederate/oidf-verify": "^0.0.1",
+    "@letsfederate/ssc-attest": "^0.0.1",
     "commander": "^12.0.0",
     "jose": "^6.2.8"
   },

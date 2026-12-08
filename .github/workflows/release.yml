@@ -1,9 +1,18 @@
 name: Release
 
-# Publishes the REUSABLE LIBRARIES and the CLI to npm via semantic-release.
-# Deployable services (ta-server, tmi-server, waypoint) are NOT npm packages —
-# they ship as container images (see containers.yml). Libraries publish first,
-# then the CLI (which depends on them).
+# Versioning, changelogs and tags come from release-please
+# (https://github.com/googleapis/release-please), which reads the Conventional
+# Commits on main. An ordinary merge to main publishes nothing: release-please
+# opens or updates one "release PR" with the next versions and changelogs.
+# Merging THAT PR is the release. It tags each released package
+# (@letsfederate/<pkg>@<version>), creates the GitHub releases, and the
+# publish job below then pushes the released packages to npm with provenance.
+#
+# Published: the reusable libraries, then the CLI that depends on them.
+# Deployable services (ta-server, tmi-server, waypoint) are not npm packages;
+# they ship as container images (containers.yml).
+#
+# Config: release-please-config.json + .release-please-manifest.json.
 
 on:
   push:
@@ -14,76 +23,58 @@ concurrency:
   cancel-in-progress: false   # never cancel a running release
 
 permissions:
-  contents: write        # push changelog + tag
-  issues: write          # create release issues
-  pull-requests: write   # update PRs with release notes
-  id-token: write        # npm provenance (OIDC)
+  contents: write        # release-please: tags + GitHub releases
+  pull-requests: write   # release-please: open/update the release PR
 
 jobs:
-  # ── Verify everything passes before releasing ─────────────────────────────
-  pre-release-check:
-    name: Pre-release verification
+  release-please:
+    name: Release PR / tags
     runs-on: ubuntu-latest
+    outputs:
+      releases_created: ${{ steps.rp.outputs.releases_created }}
+      paths_released: ${{ steps.rp.outputs.paths_released }}
+    steps:
+      - id: rp
+        uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        with:
+          # GitHub does not run workflows on a PR opened with the default
+          # GITHUB_TOKEN, so required CI checks would never report on the
+          # release PR. RELEASE_PLEASE_TOKEN (a GitHub App or fine-grained
+          # token with contents + pull-requests write) fixes that.
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  publish:
+    name: Publish to npm
+    needs: release-please
+    if: needs.release-please.outputs.releases_created == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write    # npm provenance (OIDC)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "24.x"
+          registry-url: "https://registry.npmjs.org"
           cache: npm
       - run: npm ci
       - run: npm run build -ws --if-present
       - run: npm test
 
-  # ── Stage 1: reusable libraries (no internal @letsfederate deps) ──────────
-  release-libs:
-    name: "Release lib: ${{ matrix.pkg }}"
-    needs: pre-release-check
-    runs-on: ubuntu-latest
-    strategy:
-      max-parallel: 1          # sequential: shared git tags/changelog commits
-      matrix:
-        pkg: [kms, obs, oidf-verify, ssc-attest]
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0       # full history for commit-analyzer
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24.x"
-          registry-url: "https://registry.npmjs.org"
-          cache: npm
-      - run: npm ci
-      - run: npm run build -w @letsfederate/${{ matrix.pkg }}
-      - name: Semantic release — @letsfederate/${{ matrix.pkg }}
-        working-directory: packages/${{ matrix.pkg }}
+      - name: Publish released packages (libraries first, then the CLI)
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NPM_CONFIG_PROVENANCE: "true"
-        run: npx semantic-release-monorepo
-
-  # ── Stage 2: the CLI (depends on the libraries above) ─────────────────────
-  release-fedmgr:
-    name: Release @letsfederate/fedmgr
-    needs: release-libs
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24.x"
-          registry-url: "https://registry.npmjs.org"
-          cache: npm
-      - run: npm ci
-      - run: npm run build -w @letsfederate/fedmgr
-      - name: Semantic release — @letsfederate/fedmgr
-        working-directory: packages/fedmgr
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NPM_CONFIG_PROVENANCE: "true"
-        run: npx semantic-release-monorepo
+          PATHS_RELEASED: ${{ needs.release-please.outputs.paths_released }}
+        run: |
+          set -euo pipefail
+          echo "released: $PATHS_RELEASED"
+          for p in packages/kms packages/obs packages/oidf-verify packages/ssc-attest packages/fedmgr; do
+            if jq -e --arg p "$p" 'index($p) != null' <<<"$PATHS_RELEASED" >/dev/null; then
+              echo "::group::npm publish $p"
+              npm publish --workspace "$p" --provenance --access public
+              echo "::endgroup::"
+            fi
+          done

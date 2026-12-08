@@ -35,25 +35,29 @@ sections below keep their numbers, but run them in this order:
    with the repo.
 3. **Re-point the local remote** to `letsfederate/fedmgr`. The private
    workbench stays where it is.
-4. **§5 release-gating items, before any merge:** `NPM_TOKEN` in the new org,
-   `@letsfederate` npm scope publish rights, branch protection and tag
-   protection on `main`.
-5. **§1 Fast-forward merge to `main`** and push. That push is the first
-   release, and it comes from `letsfederate`, so its provenance matches
-   `package.json`.
+4. **§5 release-gating items, before any merge:** `NPM_TOKEN` and
+   `RELEASE_PLEASE_TOKEN` in the new org, `@letsfederate` npm scope publish
+   rights, branch protection and tag protection on `main`.
+5. **§1 Fast-forward merge to `main`** and push. Since 2026-12 the release
+   tooling is release-please, so this push publishes nothing. It opens the
+   first **release PR**. Review its versions and changelogs, let CI go green
+   on it, then merge it. That merge is the first release, and it comes from
+   `letsfederate`, so its provenance matches `package.json`.
 6. **§2–3 Branch triage and prune** can run before or after the transfer,
    because branches move with the repo. The one fixed rule: the working branch
    is deleted only after step 5 has landed it on `main`.
 
-**Why merging on teamktown first does not work:** `release.yml` fires on any
-push to `main`, so a fast-forward on teamktown starts the first npm publish
-from the old org. Every package already declares `repository` as
-`letsfederate/fedmgr` and publishes with `--provenance`. npm checks that URL
-against the repo the OIDC token came from, so a teamktown publish would fail
-that check or attest the wrong origin. semantic-release also pushes tags and
-changelog commits as it runs, so a failed matrix can leave `main`
-half-released before the move. Suppressing the release is not needed. Moving
-first removes the problem.
+**Why merging on teamktown first does not work:** when this was decided
+(2026-11-12), `release.yml` ran semantic-release on any push to `main`, so a
+fast-forward on teamktown would have started the first npm publish from the
+old org. Every package already declares `repository` as `letsfederate/fedmgr`
+and publishes with `--provenance`. npm checks that URL against the repo the
+OIDC token came from, so a teamktown publish would fail that check or attest
+the wrong origin. Since the 2026-12 switch to release-please, a push to `main`
+only opens a release PR, so the immediate publish risk is gone. Transfer
+first is still the plan: the release PR, the tags and the first provenance
+should all belong to `letsfederate/fedmgr`, not be created on teamktown and
+carried across.
 
 **Host note (2026-12-06):** the 2026-11-12 plan was to run the bundle, prune,
 transfer and merge from the old vagrant VM before switching hosts. That did not
@@ -102,7 +106,7 @@ git rev-list --count HEAD..origin/main   # behind: must be 0
 # origin must already point at letsfederate/fedmgr (§4)
 git checkout main
 git merge --ff-only codex/refactor-docker-compose-for-trust-anchor-implementation
-git push origin main     # ⚠️ this triggers release.yml → the FIRST npm publish, from letsfederate.
+git push origin main     # release.yml opens the first release PR; merging THAT PR is the first npm publish.
 ```
 
 Do **not** squash these commits — they are the provenance trail (each records
@@ -222,6 +226,10 @@ old image labels as point-in-time records.
 - [ ] **Re-point CI secrets** in the new org: `NPM_TOKEN` (release),
       `GITHUB_TOKEN` scopes, `TMI_ISSUER`/`TMI_JWKS_URL`/`TMI_PRIV_JWE`
       (containers trustmark step), any GHCR access.
+- [ ] **`RELEASE_PLEASE_TOKEN`** — a GitHub App or fine-grained token with
+      contents + pull-requests write. Without it, release-please opens the
+      release PR with `GITHUB_TOKEN`, GitHub runs no workflows on that PR, and
+      required checks never report, so the release PR can't merge.
 - [ ] **npm provenance** — packages publish with `--provenance`; the OIDC
       subject changes with the repo URL. Confirm the first release from the new
       org publishes and the provenance attests `letsfederate/fedmgr`.
@@ -229,6 +237,8 @@ old image labels as point-in-time records.
       `ghcr.io/${{ github.repository }}`, so images auto-move to
       `ghcr.io/letsfederate/fedmgr/*`; update any doc/compose that hardcodes the
       old path (none live remain; check `deploy/` and `packages/fedmgr/deploy/`).
-- [ ] **Tag protection rule** (`v*`, `*-v*`) so releases can't be hand-tampered.
+- [ ] **Tag protection rule** (`@letsfederate/*`, the release-please tag
+      format `@letsfederate/<pkg>@<version>`) so releases can't be hand-tampered.
 - [ ] **First green PR** through the new flow to confirm required checks,
-      squash-merge, and the release trigger all behave.
+      squash-merge, and that the release PR appears, goes green and publishes
+      on merge.

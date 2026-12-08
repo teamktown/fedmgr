@@ -263,7 +263,7 @@ See also: `docs/history/ralph-loop/` for per-increment test details.
 | C — OIDF scaffolding | ✅ | Entity statements, `/.well-known/openid-federation`, oidf-cert.sh |
 | D — Trust Anchor | ✅ | TA entity config, `federation_list`, `federation_fetch`, ta-server in compose |
 | E — Full chain + PKCS#11 | ⏳ | Trust chain verification (every link), intermediate entities, SoftHSM2 |
-| F — CI/CD publish | ⏳ | GitHub Actions: test matrix, semantic-release, npm publish |
+| F — CI/CD publish | ⏳ | GitHub Actions: test matrix, release-please (release PR), npm publish |
 
 ---
 

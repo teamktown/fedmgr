@@ -1,0 +1,7 @@
+{
+  "packages/kms": "0.0.1",
+  "packages/obs": "0.0.1",
+  "packages/oidf-verify": "0.0.1",
+  "packages/ssc-attest": "0.0.1",
+  "packages/fedmgr": "0.0.1"
+}

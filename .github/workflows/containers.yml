@@ -1,7 +1,7 @@
 name: Containers
 
-# Triggered when semantic-release pushes a version tag.
-# Also manually dispatchable.
+# Triggered by a @letsfederate/ta-server@* or @letsfederate/tmi-server@* tag
+# (release-please does not version the services yet), or manually.
 on:
   push:
     tags:
