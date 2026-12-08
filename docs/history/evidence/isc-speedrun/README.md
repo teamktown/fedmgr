@@ -55,7 +55,17 @@ node scripts/isc-speedrun/verify.mjs
 ```
 
 A rerun creates fresh keys, so its thumbprints and digests are new. The counts, findings, refusal and
-re-admission should match. On its first run the script applies `deploy/lab/docker-compose.isc-speedrun.yml`, which
+re-admission should match.
+
+**Reproduced on 2026-12-07.** A fresh clone of the commit that added this guide went through both routes on a
+second compose project (`COMPOSE_PROJECT_NAME=isccheck`) with new volumes and new lab keys:
+
+- `npm ci` and the build were clean.
+- `up.sh` brought the lab up in 29 s with cached images.
+- `run.mjs` passed 7/7, taking 79 s; 74 s of that was the first run's lab reconfiguration.
+- `verify.mjs` passed 42/42 on the new bundle.
+
+Rootless Docker works. That clone run found and fixed a key-generation permission bug in `up.sh`. On its first run the script applies `deploy/lab/docker-compose.isc-speedrun.yml`, which
 lets the lab trust anchor authorize the lab TMI for the dadm-req mark types.
 
 ## Inputs (not copied into this repo)

@@ -9,11 +9,22 @@ cd "$(dirname "$0")/../.."   # repo root
 COMPOSE="deploy/lab/docker-compose.yml"
 STEP_IMG="smallstep/step-cli:latest"
 
+# The step-cli image runs as its own uid, which cannot write a host directory
+# owned by you. Run it as a uid that maps to YOU: under rootless Docker that is
+# container root (0:0 → your uid); under rootful Docker it is your own uid:gid.
+# (Same rule as containerUser() in packages/fedmgr/src/ca.ts.)
+if docker info --format '{{json .SecurityOptions}}' 2>/dev/null | grep -q 'name=rootless'; then
+  KEYGEN_USER="0:0"
+else
+  KEYGEN_USER="$(id -u):$(id -g)"
+fi
+
 gen_keys() { # dir pub jwe
   local dir="$1" pub="$2" jwe="$3"
   [ -f "$dir/$jwe" ] && return 0
   echo "[lab] generating keys in $dir (EC P-521 → ES512, PBES2-encrypted)"
-  docker run --rm -v "$PWD/$dir:/keys" --entrypoint sh "$STEP_IMG" -c "
+  mkdir -p "$dir"
+  docker run --rm -u "$KEYGEN_USER" -v "$PWD/$dir:/keys" --entrypoint sh "$STEP_IMG" -c "
     head -c 32 /dev/urandom | base64 > /keys/.pass && chmod 600 /keys/.pass &&
     step crypto jwk create /keys/$pub /keys/$jwe --kty EC --curve P-521 --use sig --password-file /keys/.pass --force &&
     chmod 644 /keys/$pub && chmod 600 /keys/$jwe"
