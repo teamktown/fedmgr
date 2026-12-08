@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, writeFileSync, existsSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, writeFileSync, existsSync, readFileSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { caPaths, verifyCa, acceptCa, mintLocalCa } from "../dist/ca.js";
+import { caPaths, verifyCa, acceptCa, mintLocalCa, containerUser } from "../dist/ca.js";
 
 /*
  * Fixtures below were minted by `step` (smallstep) — see docs/dev/init-mint-ca.md.
@@ -90,6 +90,15 @@ test("acceptCa installs a valid CA and refuses a leaf", () => {
   }
 });
 
+test("containerUser: rootful runs as the host uid:gid, rootless as container root", () => {
+  assert.equal(containerUser(false, 1002, 1002), "1002:1002");
+  // Rootless: container uid 1002 would be an unprivileged sub-uid that cannot
+  // write the host user's bind mount; container root IS the host user.
+  assert.equal(containerUser(true, 1002, 1002), "0:0");
+  // NEGATIVE: a rootful daemon must never be told to run as container root.
+  assert.notEqual(containerUser(false, 1002, 1002), "0:0");
+});
+
 test(
   "mintLocalCa really mints a CA that node independently accepts (idempotent)",
   { skip: dockerAvailable() ? false : "docker not available" },
@@ -102,6 +111,10 @@ test(
       const v = verifyCa(readFileSync(r.cert));
       assert.equal(v.ok, true, v.reasons.join("; "));
       assert.match(v.subject ?? "", /letsfederate/i);
+      // Host-owned under rootful AND rootless Docker (see containerUser).
+      if (typeof process.getuid === "function") {
+        assert.equal(statSync(r.key).uid, process.getuid(), "private key owned by the host user");
+      }
 
       // idempotent: a second call must not regenerate the cert
       const before = readFileSync(r.cert);

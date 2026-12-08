@@ -86,9 +86,37 @@ export interface MintOpts {
 }
 
 /**
+ * The `docker run -u` value that makes files written to a bind mount owned by
+ * the invoking host user.
+ *
+ * Rootful Docker: the container uid IS the host uid, so run as `uid:gid`.
+ * Rootless Docker: the daemon remaps uids, and container root (0) is the
+ * invoking host user while container uid N is an unprivileged sub-uid that
+ * cannot write the host user's directory. So run as `0:0`, which grants no
+ * real root.
+ */
+export function containerUser(rootless: boolean, uid: number, gid: number): string {
+  return rootless ? "0:0" : `${uid}:${gid}`;
+}
+
+/** True when the reachable Docker daemon runs in rootless mode. */
+export function dockerIsRootless(): boolean {
+  try {
+    const out = execFileSync("docker", ["info", "--format", "{{json .SecurityOptions}}"], {
+      stdio: ["ignore", "pipe", "ignore"],
+      timeout: 15000,
+    }).toString();
+    return out.includes("name=rootless");
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Mint a local root CA into `paths` via the step-cli container. Idempotent:
- * returns the existing CA untouched unless `opts.force`. Runs the container as
- * the host uid so the files are host-owned. Requires Docker.
+ * returns the existing CA untouched unless `opts.force`. Runs the container so
+ * the files are owned by the host user, under rootful or rootless Docker (see
+ * `containerUser`). Requires Docker.
  */
 export function mintLocalCa(paths: CaPaths = caPaths(), opts: MintOpts = {}): CaPaths {
   if (existsSync(paths.cert) && existsSync(paths.key) && !opts.force) return paths;
@@ -115,7 +143,7 @@ export function mintLocalCa(paths: CaPaths = caPaths(), opts: MintOpts = {}): Ca
     "docker",
     [
       "run", "--rm",
-      "-u", `${uid}:${gid}`,
+      "-u", containerUser(dockerIsRootless(), uid, gid),
       "-v", `${paths.dir}:/ca`,
       "--entrypoint", "sh",
       image,
