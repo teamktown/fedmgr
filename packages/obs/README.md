@@ -15,4 +15,4 @@ log.info("minting CA", { home });
 await withSpan(TRUST_SPANS.sign, () => signArtifact());
 ```
 
-MIT.
+Apache-2.0.

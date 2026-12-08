@@ -109,4 +109,4 @@ npm run dev -w @letsfederate/fedmgr-mcp
 
 ## License
 
-MIT
+Apache-2.0

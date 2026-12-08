@@ -33,4 +33,4 @@ evidence that the artifact passed a zero-HIGH/CRITICAL scan.
 
 See the [repo](https://github.com/letsfederate/fedmgr) for the full trust model, the local lab, and ADRs.
 
-MIT.
+Apache-2.0.

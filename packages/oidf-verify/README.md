@@ -25,4 +25,4 @@ if (chain.state === "VALID") { /* trusted, rooted in your pinned anchor */ }
 See [`docs/adr/0002`](https://github.com/letsfederate/fedmgr/blob/main/docs/adr/0002-oidf-operational-model-issuance-and-verification.md)
 for the operational model and `docs/dev/trust-verification.md` for anchor pinning.
 
-MIT.
+Apache-2.0.

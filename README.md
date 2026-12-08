@@ -82,4 +82,4 @@ at admission before exposing any downstream tool.
 
 ## License
 
-MIT (per-package). Authored by Chris Phillips.
+Apache License 2.0 — see [LICENSE](LICENSE). Authored by Chris Phillips.

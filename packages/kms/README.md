@@ -17,4 +17,4 @@ const kms = new SoftKmsProvider({ publicJwkPath, privateJwkPath, issuer, jwksUrl
 const jws = await kms.signJwt({ sub: "…" }, { typ: "entity-statement+jwt" });
 ```
 
-MIT.
+Apache-2.0.
