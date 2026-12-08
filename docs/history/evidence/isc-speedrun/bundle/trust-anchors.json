@@ -1,0 +1,28 @@
+{
+  "https://localhost:9445/gc": {
+    "keys": [
+      {
+        "kty": "EC",
+        "x": "AG0rjBk4HS08_3DEOlA829nt3yeeWKZGxMFx3JGIhAbejOH42OGH3gNrC0pgiw9IQzt50E40IldLE_9Z0ijUYNrF",
+        "y": "AHr8BtNwUKAx_IgvsTUx8ZlK8l8fL4iIxoyiKPHGotc8o5ojaM9WRL4dlYiZ4duSthNC3Ts_v92OYWUEfgKa0Wo_",
+        "crv": "P-521",
+        "alg": "ES512",
+        "use": "sig",
+        "kid": "4vxPOOh7TLgdVXAJ7ck300q5yYTaTYe1QQBtpzCXJ4c"
+      }
+    ]
+  },
+  "https://localhost:9443": {
+    "keys": [
+      {
+        "use": "sig",
+        "kty": "EC",
+        "kid": "9zukVpucfbXscLRchPmcf0A00GUVf3Oo4zSd71kALgI",
+        "crv": "P-521",
+        "alg": "ES512",
+        "x": "AK1LU6AJNhXDCvkRoyaul_hO1U3PEpYCvw2FtTzNxLIIFsiQ_I325lDxk7JIezg3M-q8Mx6mNqT2zc4AD_-e9QOt",
+        "y": "AZOzFNsUlyu7ICgK9WvMj6G-u5rVbs11xBaY3FgjHDuv6baxE9F7ayRypO8vedPFO-scnqyAww2kEjsAN4_gaUQ2"
+      }
+    ]
+  }
+}

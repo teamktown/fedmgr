@@ -1,0 +1,16 @@
+# gitleaks config: the default ruleset plus ONE narrow allowlist.
+#
+# docs/history/evidence/isc-speedrun/ is published audit evidence: signed OpenID
+# Federation entity statements, trust marks, requirement sets and ledger entries
+# (compact JWS). They carry only PUBLIC keys and public claims. Signing keys
+# never leave memory during the run; verify.mjs and a "d" scan confirm no
+# private JWK is present. The allowlist covers only the generic `jwt` rule in
+# that folder, so every other rule (private keys, tokens, cloud creds) still
+# applies there.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "ISC speed-run evidence: public signed OIDF statements / trust marks (JWS)"
+targetRules = ["jwt"]
+paths = ['''^docs/history/evidence/isc-speedrun/''']

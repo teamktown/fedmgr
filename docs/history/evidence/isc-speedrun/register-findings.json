@@ -1,0 +1,1138 @@
+[
+  {
+    "ai_register_id": "2526-CRA-ARC-007",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 35, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CRA-ARC-009",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 37, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CSPS-EFPC-002",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 46, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CSPS-EFPC-007",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 51, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CSPS-EFPC-007",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 51, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CSPS-EFPC-009",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 53, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CSPS-EFPC-009",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 53, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CSPS-EFPC-011",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 55, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CSPS-EFPC-012",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 56, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CSPS-EFPC-023",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 67, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CSPS-EFPC-023",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 67, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CATSA-ACSTA-001",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 76, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CATSA-ACSTA-002",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 77, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CATSA-ACSTA-006",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 81, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CATSA-ACSTA-007",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 82, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CATSA-ACSTA-009",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 84, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CATSA-ACSTA-012",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 87, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-PCH-002",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 90, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CRTC-001",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 93, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CRTC-001",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 93, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CRTC-002",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 94, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CRTC-002",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 94, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CRTC-003",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 95, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CRTC-003",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 95, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CRTC-004",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 96, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CRTC-004",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 96, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CSA-ASC-002",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 98, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CSA-ASC-004",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 100, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CSA-ASC-004",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 100, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CSA-ASC-006",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 102, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CSA-ASC-006",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 102, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CSA-ASC-007",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 103, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CSA-ASC-007",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 103, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CSA-ASC-008",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 104, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CSA-ASC-008",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 104, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CSA-ASC-009",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 105, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CSA-ASC-009",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 105, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CSA-ASC-010",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 106, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-CSA-ASC-010",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 106, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-ECCC-013",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 143, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-ECCC-013",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 143, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-FCAC-ACFC-001",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 144, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-FCAC-ACFC-002",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 145, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-FCAC-ACFC-003",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 146, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-FCAC-ACFC-004",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 147, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-FCAC-ACFC-005",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 148, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-IRCC-001",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 198, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-IRCC-001",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 198, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-IRCC-002",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 199, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-IRCC-002",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 199, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-IRCC-003",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 200, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-IRCC-003",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 200, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-IRCC-004",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 201, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-IRCC-004",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 201, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-IRCC-005",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 202, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-IRCC-006",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 203, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-IRCC-007",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 204, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-IRCC-010",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 207, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-IRCC-014",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 211, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-IRCC-014",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 211, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-IRCC-015",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 212, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-IRCC-015",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 212, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-IRCC-016",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 213, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-IRCC-016",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 213, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-IRCC-017",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 214, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-IRCC-017",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 214, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-ISC-SAC-002",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 217, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-ISC-SAC-002",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 217, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-ISC-SAC-003",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 218, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-ISC-SAC-003",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 218, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-ISC-SAC-004",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 219, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-ISC-SAC-004",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 219, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-ISC-SAC-005",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 220, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-ISC-SAC-005",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 220, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-ISC-SAC-006",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 221, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-ISC-SAC-006",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 221, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-ISC-SAC-007",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 222, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-ISC-SAC-007",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 222, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NCC-CCN-001",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 257, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NCC-CCN-002",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 258, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NCC-CCN-003",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 259, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-DND-MDN-006",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 265, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-DND-MDN-006",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 265, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NFB-ONF-001",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 266, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NFB-ONF-001",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 266, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NFB-ONF-002",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 267, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NFB-ONF-002",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 267, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NFB-ONF-003",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 268, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NFB-ONF-003",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 268, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NFB-ONF-004",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 269, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NFB-ONF-004",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 269, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NFB-ONF-005",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 270, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NFB-ONF-005",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 270, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NFB-ONF-006",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 271, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NRC-CNRC-001",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 272, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NRCan-RNCan-001",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 297, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NRCan-RNCan-002",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 298, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NRCan-RNCan-003",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 299, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NRCan-RNCan-004",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 300, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NRCan-RNCan-005",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 301, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NRCan-RNCan-006",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 302, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NRCan-RNCan-007",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 303, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NRCan-RNCan-008",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 304, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NRCan-RNCan-009",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 305, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NRCan-RNCan-010",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 306, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NRCan-RNCan-011",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 307, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NRCan-RNCan-012",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 308, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NRCan-RNCan-013",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 309, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NRCan-RNCan-014",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 310, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NRCan-RNCan-015",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 311, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NRCan-RNCan-016",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 312, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NSERC-CRSNG-001",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 313, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NSERC-CRSNG-002",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 314, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NSERC-CRSNG-003",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 315, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-NSERC-CRSNG-004",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 316, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-SSC-SPC-001",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 350, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-SSC-SPC-006",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 355, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-SSC-SPC-007",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 356, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-SSC-SPC-008",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 357, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-SSHRC-CRSH-001",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 358, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-SSHRC-CRSH-002",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 359, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-SSHRC-CRSH-003",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 360, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-StatCan-001",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 361, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-StatCan-006",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 366, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-StatCan-008",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 368, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-StatCan-009",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 369, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-StatCan-010",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 370, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-StatCan-011",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 371, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-TC-009",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 394, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-TC-010",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 395, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-TC-013",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 398, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-TC-013",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 398, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-TC-014",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 399, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-TC-014",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 399, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-TC-015",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 400, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-TC-015",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 400, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-TC-016",
+    "field": "ai_system_status_en",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 401, column ai_system_status_en",
+    "explanation": "ai_system_status_en is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-TC-016",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 401, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-TBS-SCT-002",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 403, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-VAC-ACC-005",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 408, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-VAC-ACC-009",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 412, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  },
+  {
+    "ai_register_id": "2526-VAC-ACC-010",
+    "field": "involves_personal_information",
+    "outcome": "unable_to_determine",
+    "evidence": "csv:row 413, column involves_personal_information",
+    "explanation": "involves_personal_information is blank in the register extract; status cannot be determined from the published record.",
+    "confidence": 1
+  }
+]

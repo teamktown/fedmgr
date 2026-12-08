@@ -1,0 +1,297 @@
+{
+  "results": [
+    {
+      "step": 0,
+      "title": "Lab preflight: services healthy, TA authorizes TMI for dadm-req marks",
+      "pass": true,
+      "counts": {
+        "services": 3,
+        "authorized_types": 16
+      },
+      "ms": 1759.412844,
+      "checks": [
+        {
+          "label": "healthy https://localhost:9443/health",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "label": "healthy https://localhost:9444/health",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "label": "lab TA EC (verified with pinned TA key) lists TMI for all 16 dadm-req types",
+          "ok": true,
+          "detail": "already applied"
+        },
+        {
+          "label": "entity-host serves static federation_fetch?sub=",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "label": "federation_fetch refuses path traversal",
+          "ok": true,
+          "detail": "HTTP 400"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "title": "Import GC AI Register: anchor, per-org intermediates, signed subordinate records",
+      "pass": true,
+      "counts": {
+        "rows": 412,
+        "orgs": 43,
+        "intermediates": 43,
+        "subordinate_records": 412,
+        "chains_valid": 412,
+        "unable_to_determine": 142
+      },
+      "ms": 3617.912789,
+      "checks": [
+        {
+          "label": "412 rows",
+          "ok": true,
+          "detail": "412"
+        },
+        {
+          "label": "no malformed rows",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "label": "ai_register_id unique",
+          "ok": true,
+          "detail": "412"
+        },
+        {
+          "label": "43 organisations",
+          "ok": true,
+          "detail": "43 codes / 43 names"
+        },
+        {
+          "label": "org code ↔ org name is 1:1",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "label": "all record chains VALID to the pinned GC anchor",
+          "ok": true,
+          "detail": "412/412"
+        },
+        {
+          "label": "2526-PSPC-SPAC-007 record fetched + verified via federation_fetch",
+          "ok": true,
+          "detail": "status=In development, PI=Y"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "title": "Publish signed requirement set dadm-req v1 (Level I controls + impact bands)",
+      "pass": true,
+      "counts": {
+        "controls": 8,
+        "impact_bands": 4
+      },
+      "ms": 13.725948000000244,
+      "checks": [
+        {
+          "label": "requirement set fetched over TLS and verified with pinned GC key",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "label": "current pointer → v1",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "title": "Parse CVA AIA, compute impact level, link to register, emit per-control findings",
+      "pass": true,
+      "counts": {
+        "raw": 34,
+        "max": 167,
+        "mitigation": "60/77",
+        "level": "I",
+        "findings": 8,
+        "met": 3,
+        "partially_met": 3,
+        "not_met": 0,
+        "not_applicable": 1,
+        "unable_to_determine": 1,
+        "mismatches": 2
+      },
+      "ms": 62.65389400000004,
+      "checks": [
+        {
+          "label": "computed current score equals AIA-reported current score",
+          "ok": true,
+          "detail": "34 vs 34"
+        },
+        {
+          "label": "computed impact level equals published level",
+          "ok": true,
+          "detail": "I vs Impact Level 1 / (level I)"
+        },
+        {
+          "label": "project ID \"AIVA\" (project.Q9) links to exactly one register row",
+          "ok": true,
+          "detail": "2526-PSPC-SPAC-007"
+        },
+        {
+          "label": "register status vs AIA phase mismatch flagged",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "label": "one finding per control (8)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "label": "every finding has outcome ∈ 5-value scale, evidence pointer, explanation, confidence",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "title": "Reviewer override with annotation; verify signed hash-chained ledger; tamper detection",
+      "pass": true,
+      "counts": {
+        "overrides": 1,
+        "ledger_entries": 13,
+        "verified": 13,
+        "tamper_detected_at": 5
+      },
+      "ms": 99.69008900000063,
+      "checks": [
+        {
+          "label": "ledger verifies: hashes, prev links, ES512 signatures (actor keys resolved via GC chain)",
+          "ok": true,
+          "detail": "13 entries, head 7fe3313bc390dbc0… in 67ms"
+        },
+        {
+          "label": "tamper (seq 5: peer_review unable_to_determine → met, line hash recomputed) detected",
+          "ok": true,
+          "detail": "failed at seq 5: signature invalid for actor https://localhost:9445/gc/roles/assessor: ERR_JWS_SIGNATURE_VERIFICATION_FAILED"
+        },
+        {
+          "label": "naive tamper (line hash untouched) detected",
+          "ok": true,
+          "detail": "failed at seq 5: line hash does not match its JWS"
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "title": "TMI issues one trust mark per met control (dadm-req v1); waypoint admits bound demo MCP tool",
+      "pass": true,
+      "counts": {
+        "marks": 4,
+        "marks_valid": 4,
+        "waypoint": "admit",
+        "tools": 1
+      },
+      "ms": 532.7552429999996,
+      "checks": [
+        {
+          "label": "one mark per met control (notice, explanation.published, training, human_involvement)",
+          "ok": true,
+          "detail": "4"
+        },
+        {
+          "label": "every mark VALID: TMI chains to lab TA, TA authorizes TMI for the type, sub = AIVA entity",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "label": "every mark type references dadm-req v1",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "label": "waypoint admits the demo tool (chain VALID to pinned GC anchor + required current mark)",
+          "ok": true,
+          "detail": "1 tool(s)"
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "title": "Publish dadm-req v2 (SIMULATED amendment); impact query; linked reassessment + diff; refuse → approve → re-admit",
+      "pass": true,
+      "counts": {
+        "v1_marks_affected": 4,
+        "systems": 1,
+        "controls_changed": 1,
+        "diff": 1,
+        "refuse_tools": 0,
+        "v2_marks": 3,
+        "admit_tools": 1,
+        "ledger_entries": 23
+      },
+      "ms": 773.3658750000004,
+      "checks": [
+        {
+          "label": "exactly one control changed in v2",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "label": "ledger verifies before the impact query",
+          "ok": true,
+          "detail": "18 entries"
+        },
+        {
+          "label": "impact query lists affected systems/controls",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "label": "waypoint refuses (0 tools) while marks reference superseded v1",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "label": "original assessment unchanged (digest matches ledger)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "label": "reassessment linked to original, diff emitted",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "label": "reviewer approval recorded and signed before any v2 mark",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "label": "new v2 marks VALID, none for the now partially_met control",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "label": "waypoint admits again",
+          "ok": true,
+          "detail": "1 tool(s)"
+        },
+        {
+          "label": "final ledger verifies end to end",
+          "ok": true,
+          "detail": "23 entries, head 20d9c3f69ceac71c…"
+        }
+      ]
+    }
+  ],
+  "total_ms": 6860.848325
+}

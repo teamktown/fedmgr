@@ -1,0 +1,228 @@
+{
+  "id": "asmt-516f70f4-5bb0-4421-8fb9-3cd794f857eb",
+  "kind": "reassessment",
+  "reassessment_of": {
+    "id": "asmt-fcf226a2-954e-4a30-8281-929b8be6f61d",
+    "digest": "sha256:18ac5d01c2db26c7109e9337f5ee4a1458ec7af8fc191f1b0057d31e288302cb"
+  },
+  "subject": {
+    "entity_id": "https://localhost:9445/gc/org/pspc-spac/ai/2526-PSPC-SPAC-007",
+    "ai_register_id": "2526-PSPC-SPAC-007",
+    "aia_project": "Compensation Virtual Assistant (CVA)",
+    "aia_project_id": "AIVA"
+  },
+  "requirement_set": {
+    "id": "dadm-req",
+    "version": 2,
+    "digest": "sha256:9621d2736d0a65d12686dd18c4e25a4bcc10a30e24acb2760ef370d65639467e",
+    "simulated_amendment": true
+  },
+  "findings": [
+    {
+      "control": "notice",
+      "outcome": "met",
+      "evidence": [
+        {
+          "pointer": "csv:row 333#notification_ai",
+          "excerpt": "Y",
+          "why": "register self-declares notification"
+        }
+      ],
+      "explanation": "Register declares that people are notified of AI use, but the AIA holds no evidence of a plain-language notice posted on every service channel in use.",
+      "confidence": 0.6,
+      "carried_forward_from": "asmt-fcf226a2-954e-4a30-8281-929b8be6f61d",
+      "reviewer_override_seq": 12
+    },
+    {
+      "control": "explanation.published",
+      "outcome": "met",
+      "evidence": [
+        {
+          "pointer": "aia.docx#mitigation.Q36",
+          "line": 420,
+          "question": "Provide information on the recourse process or link to a website where this is described.",
+          "excerpt": "There is no recourse process required for the Compensation Virtual Assistant because it does not make decisions. Existing recourse processes for Compensation Advisors remain unchanged, as all final determinations contin…",
+          "why": "states the explanation is published"
+        },
+        {
+          "pointer": "aia.docx#mitigation.Q30",
+          "line": 408,
+          "question": "Is the system able to produce reasons for its decisions or recommendations when required?",
+          "excerpt": "Yes",
+          "why": "system can produce reasons"
+        }
+      ],
+      "explanation": "AIA states a meaningful explanation of how the system works is published and available to clients.",
+      "confidence": 0.75,
+      "carried_forward_from": "asmt-fcf226a2-954e-4a30-8281-929b8be6f61d"
+    },
+    {
+      "control": "explanation.decision_specific",
+      "outcome": "not_applicable",
+      "evidence": [
+        {
+          "pointer": "aia.docx#impact.Q50",
+          "line": 201,
+          "question": "Describe the administrative decision(s) that is being supported or made by the algorithm.",
+          "excerpt": "Decisions will not be automated. The Compensation Virtual Assistant only supports Compensation Advisors by providing information against approved policies and generating clear, structured summaries in response to their …",
+          "why": "decisions not automated"
+        },
+        {
+          "pointer": "aia.docx#impact.Q53",
+          "line": 209,
+          "question": "Which of the following best describes the type of automation you are planning?",
+          "excerpt": "Partial automation (the system will contribute to administrative decision-making by supporting an officer with assessments, recommendations, intermediate decisions, or other outputs)",
+          "why": "partial automation"
+        },
+        {
+          "pointer": "aia.docx#impact.Q55",
+          "line": 213,
+          "question": "Will the system be making decisions or assessments that require judgment or discretion?",
+          "excerpt": "No",
+          "why": "no judgement or discretion"
+        }
+      ],
+      "explanation": "The system issues no client decisions (no denial of a benefit or service, no regulatory action); advisors make every decision, so a per-decision client explanation is not triggered.",
+      "confidence": 0.7,
+      "carried_forward_from": "asmt-fcf226a2-954e-4a30-8281-929b8be6f61d"
+    },
+    {
+      "control": "peer_review",
+      "outcome": "unable_to_determine",
+      "evidence": [
+        {
+          "pointer": "aia.docx#section-3 (all questions)",
+          "excerpt": "no question or answer mentions peer review",
+          "why": "absence of evidence"
+        }
+      ],
+      "explanation": "The AIA questionnaire does not record whether a qualified expert peer review was done or published; absence of evidence is not evidence of absence.",
+      "confidence": 0.8,
+      "carried_forward_from": "asmt-fcf226a2-954e-4a30-8281-929b8be6f61d"
+    },
+    {
+      "control": "gba_plus",
+      "outcome": "partially_met",
+      "evidence": [
+        {
+          "pointer": "aia.docx#mitigation.Q17",
+          "line": 378,
+          "question": "Have you undertaken a Gender Based Analysis Plus (GBA Plus) of the data?",
+          "excerpt": "Yes",
+          "why": "GBA Plus undertaken"
+        },
+        {
+          "pointer": "aia.docx#mitigation.Q18",
+          "line": 380,
+          "question": "Are the GBA Plus findings publicly available?",
+          "excerpt": "No",
+          "why": "findings public?"
+        },
+        {
+          "pointer": "aia.docx#mitigation.Q19",
+          "line": 382,
+          "question": "Summarize the findings or provide a link if publicly available",
+          "excerpt": "The Gender-Based Analysis Plus was completed in January 2024. To strengthen equity and inclusivity in future assessments, upcoming surveys will incorporate optional demographic questions, engage participants with divers…",
+          "why": "summary and measures"
+        }
+      ],
+      "explanation": "GBA Plus was undertaken (completed January 2024) with planned measures, but consultation with diversity and inclusion experts is not evidenced and findings are not public.",
+      "confidence": 0.65,
+      "carried_forward_from": "asmt-fcf226a2-954e-4a30-8281-929b8be6f61d"
+    },
+    {
+      "control": "training",
+      "outcome": "partially_met",
+      "evidence": [
+        {
+          "pointer": "aia.docx#mitigation.Q44",
+          "line": 439,
+          "question": "Have you undertaken training on appropriate use and awareness of risks associated with automation bias?",
+          "excerpt": "Yes",
+          "why": "training on appropriate use and automation-bias risk"
+        }
+      ],
+      "explanation": "v2 adds an annual automation-bias refresher with completion records. The AIA evidences training was undertaken (mitigation.Q44) but records no refresher cadence or completion records.",
+      "confidence": 0.7,
+      "reassessed": true
+    },
+    {
+      "control": "human_involvement",
+      "outcome": "met",
+      "evidence": [
+        {
+          "pointer": "aia.docx#impact.Q53",
+          "line": 209,
+          "question": "Which of the following best describes the type of automation you are planning?",
+          "excerpt": "Partial automation (the system will contribute to administrative decision-making by supporting an officer with assessments, recommendations, intermediate decisions, or other outputs)",
+          "why": "partial automation"
+        },
+        {
+          "pointer": "aia.docx#impact.Q54",
+          "line": 211,
+          "question": "Describe the role of the system in the decision-making process.",
+          "excerpt": "The Compensation Virtual Assistant does not make decisions. It only supports Compensation Advisors by providing information against approved policies and generating clear, structured summaries in response to their inqui…",
+          "why": "role of the system"
+        },
+        {
+          "pointer": "aia.docx#impact.Q56",
+          "line": 215,
+          "question": "Describe.",
+          "excerpt": "The Compensation Virtual Assistant does not make decisions that requires judgment or discretion.  It supports Compensation Advisors by providing information against approved policies and generating clear, structured sum…",
+          "why": "human oversight"
+        }
+      ],
+      "explanation": "Partial automation: Compensation Advisors make all decisions; the system only retrieves and summarises approved policy, which meets Level I human-involvement expectations.",
+      "confidence": 0.85,
+      "carried_forward_from": "asmt-fcf226a2-954e-4a30-8281-929b8be6f61d"
+    },
+    {
+      "control": "approval",
+      "outcome": "partially_met",
+      "evidence": [
+        {
+          "pointer": "aia.docx#project.Q4",
+          "line": 50,
+          "question": "Name of ADM responsible for the program using the automated decision system",
+          "excerpt": "(ADM named — name withheld from evidence file)",
+          "why": "ADM responsible identified"
+        }
+      ],
+      "explanation": "The ADM responsible for the program (the Level I approver) is identified, but no record of approval to operate is in the AIA.",
+      "confidence": 0.6,
+      "carried_forward_from": "asmt-fcf226a2-954e-4a30-8281-929b8be6f61d"
+    }
+  ],
+  "mismatches": [
+    {
+      "kind": "register_status_vs_aia_phase",
+      "register": {
+        "field": "ai_system_status_en",
+        "value": "In development",
+        "evidence": "csv:row 333"
+      },
+      "aia": {
+        "field": "project.Q12 Project Phase",
+        "value": "Implementation",
+        "evidence": "aia.docx#project.Q12",
+        "document_title": "file name states 'production phase'"
+      },
+      "explanation": "Register says \"In development\" but the AIA records phase \"Implementation\" and is titled a production-phase assessment."
+    },
+    {
+      "kind": "register_pi_vs_aia_personal_information",
+      "register": {
+        "field": "involves_personal_information",
+        "value": "Y",
+        "evidence": "csv:row 333"
+      },
+      "aia": {
+        "field": "impact.Q86 personal information as input",
+        "value": "No",
+        "evidence": "aia.docx#impact.Q86"
+      },
+      "explanation": "Register flags personal information = Y; AIA impact.Q86 answers \"No\"."
+    }
+  ],
+  "created_at": "2026-12-08T04:23:37.217Z"
+}
