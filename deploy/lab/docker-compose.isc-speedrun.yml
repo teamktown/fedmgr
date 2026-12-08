@@ -1,0 +1,11 @@
+# ISC speed-run overlay (scripts/isc-speedrun). Apply with:
+#   docker compose -f deploy/lab/docker-compose.yml -f deploy/lab/docker-compose.isc-speedrun.yml up -d ta-server
+#   docker compose -f deploy/lab/docker-compose.yml restart entity-host caddy
+# The lab TA (the TMI's superior) authorizes the lab TMI for the dadm-req
+# per-control mark types, v1 and v2, alongside the default lab mark type
+# (OIDF §5.1.1 trust_mark_issuers). Verifiers read this claim fail-closed.
+# Plain deploy/lab/up.sh reverts to the default authorization.
+services:
+  ta-server:
+    environment:
+      TA_TRUST_MARK_ISSUERS: '{"https://localhost:9443/trustmarks/AssessedAndPasses_minQuality_v1":["https://localhost:9444"],"https://localhost:9445/gc/dadm-req/v1/controls/notice":["https://localhost:9444"],"https://localhost:9445/gc/dadm-req/v1/controls/explanation.published":["https://localhost:9444"],"https://localhost:9445/gc/dadm-req/v1/controls/explanation.decision_specific":["https://localhost:9444"],"https://localhost:9445/gc/dadm-req/v1/controls/peer_review":["https://localhost:9444"],"https://localhost:9445/gc/dadm-req/v1/controls/gba_plus":["https://localhost:9444"],"https://localhost:9445/gc/dadm-req/v1/controls/training":["https://localhost:9444"],"https://localhost:9445/gc/dadm-req/v1/controls/human_involvement":["https://localhost:9444"],"https://localhost:9445/gc/dadm-req/v1/controls/approval":["https://localhost:9444"],"https://localhost:9445/gc/dadm-req/v2/controls/notice":["https://localhost:9444"],"https://localhost:9445/gc/dadm-req/v2/controls/explanation.published":["https://localhost:9444"],"https://localhost:9445/gc/dadm-req/v2/controls/explanation.decision_specific":["https://localhost:9444"],"https://localhost:9445/gc/dadm-req/v2/controls/peer_review":["https://localhost:9444"],"https://localhost:9445/gc/dadm-req/v2/controls/gba_plus":["https://localhost:9444"],"https://localhost:9445/gc/dadm-req/v2/controls/training":["https://localhost:9444"],"https://localhost:9445/gc/dadm-req/v2/controls/human_involvement":["https://localhost:9444"],"https://localhost:9445/gc/dadm-req/v2/controls/approval":["https://localhost:9444"]}'

@@ -41,11 +41,28 @@ export interface VerifyChainOptions {
   fetchFn?: typeof fetch;
   /** Clock skew tolerance in seconds (default 60). */
   clockTolerance?: number;
+  /**
+   * Verify as of this instant instead of now (default: now). For replaying
+   * ARCHIVED evidence — e.g. an audit bundle whose statements and marks have
+   * since expired. Signatures, key binding and authorization are unchanged;
+   * only the exp/nbf/iat reference time moves.
+   */
+  currentDate?: Date;
   /** Max hops before giving up (default 10). */
   maxDepth?: number;
   /** Optional SSRF guard applied to every fetched URL. Throws to reject. */
   assertUrl?: (url: string) => void;
 }
+
+/** Time reference for exp/nbf checks. */
+interface Clock {
+  tolerance: number;
+  currentDate?: Date;
+}
+const clockOf = (o: { clockTolerance?: number; currentDate?: Date }): Clock => ({
+  tolerance: o.clockTolerance ?? 60,
+  ...(o.currentDate ? { currentDate: o.currentDate } : {}),
+});
 
 export interface ChainResult {
   state: "VALID" | "INVALID";
@@ -65,6 +82,8 @@ export interface VerifyTrustMarkOptions {
   trustAnchors: PinnedAnchor[];
   fetchFn?: typeof fetch;
   clockTolerance?: number;
+  /** Verify as of this instant instead of now (see VerifyChainOptions.currentDate). */
+  currentDate?: Date;
   maxDepth?: number;
   assertUrl?: (url: string) => void;
   /** Relying-party policy: if set, the mark's type must be one of these. */
@@ -143,7 +162,7 @@ function algForCandidateJwk(jwk: JWK): string | undefined {
 async function verifyAgainstJwks(
   jws: string,
   jwks: { keys: JWK[] } | undefined,
-  opts: { typ?: string; clockTolerance?: number },
+  opts: { typ?: string; clock: Clock },
 ): Promise<{ payload: Record<string, unknown>; jwk: JWK }> {
   const keys = jwks?.keys ?? [];
   if (keys.length === 0) throw new VerifyError("no candidate keys");
@@ -160,7 +179,8 @@ async function verifyAgainstJwks(
     try {
       const { payload } = await jwtVerify(jws, key, {
         algorithms: SUPPORTED_JWS_ALGS,
-        clockTolerance: opts.clockTolerance ?? 60,
+        clockTolerance: opts.clock.tolerance,
+        ...(opts.clock.currentDate ? { currentDate: opts.clock.currentDate } : {}),
         ...(opts.typ ? { typ: opts.typ } : {}),
       });
       return { payload: payload as Record<string, unknown>, jwk };
@@ -209,7 +229,7 @@ interface VerifiedConfig {
 async function verifyEntityConfig(
   entityId: string,
   fetchFn: typeof fetch,
-  clockTolerance: number,
+  clock: Clock,
   assertUrl: (u: string) => void,
 ): Promise<VerifiedConfig> {
   const url = `${norm(entityId)}${WELL_KNOWN}`;
@@ -224,7 +244,7 @@ async function verifyEntityConfig(
     throw new VerifyError(`entity configuration for ${entityId} is not a JWT`);
   }
   const jwks = unverified["jwks"] as { keys: JWK[] } | undefined;
-  const { payload, jwk } = await verifyAgainstJwks(jwt, jwks, { typ: ENTITY_TYP, clockTolerance });
+  const { payload, jwk } = await verifyAgainstJwks(jwt, jwks, { typ: ENTITY_TYP, clock });
   if (payload["iss"] !== entityId || payload["sub"] !== entityId) {
     throw new VerifyError(
       `entity configuration for ${entityId} has iss/sub mismatch (iss=${String(payload["iss"])}, sub=${String(payload["sub"])})`,
@@ -256,7 +276,7 @@ export async function verifyTrustChain(
   opts: VerifyChainOptions,
 ): Promise<ChainResult> {
   const fetchFn = opts.fetchFn ?? fetch;
-  const clockTolerance = opts.clockTolerance ?? 60;
+  const clock = clockOf(opts);
   const maxDepth = opts.maxDepth ?? 10;
   const assertUrl = opts.assertUrl ?? defaultAssertUrl;
   const pinned = new Map<string, PinnedAnchor>(opts.trustAnchors.map((a) => [norm(a.entityId), a]));
@@ -271,7 +291,7 @@ export async function verifyTrustChain(
 
   let current: VerifiedConfig;
   try {
-    current = await verifyEntityConfig(entityId, fetchFn, clockTolerance, assertUrl);
+    current = await verifyEntityConfig(entityId, fetchFn, clock, assertUrl);
   } catch (err) {
     return invalid((err as Error).message);
   }
@@ -284,7 +304,7 @@ export async function verifyTrustChain(
   while (depth <= maxDepth) {
     if (pinned.has(norm(current.entityId))) {
       // The subject itself is a pinned anchor.
-      return finishAtAnchor(pinned.get(norm(current.entityId))!, current, path, depth, verifiedKeys, entityId, fetchFn, clockTolerance, assertUrl);
+      return finishAtAnchor(pinned.get(norm(current.entityId))!, current, path, depth, verifiedKeys, entityId, fetchFn, clock, assertUrl);
     }
     const hints = (current.payload["authority_hints"] as string[] | undefined) ?? [];
     if (hints.length === 0) {
@@ -301,13 +321,13 @@ export async function verifyTrustChain(
         if (anchor) {
           authorityKeys = anchor.jwks; // pinned out-of-band
         } else {
-          authEC = await verifyEntityConfig(authorityId, fetchFn, clockTolerance, assertUrl);
+          authEC = await verifyEntityConfig(authorityId, fetchFn, clock, assertUrl);
           authorityKeys = authEC.jwks;
         }
         const subJwt = await fetchSubordinateStatement(authorityId, current.entityId, fetchFn, assertUrl);
         const { payload: subPayload } = await verifyAgainstJwks(subJwt, authorityKeys, {
           typ: ENTITY_TYP,
-          clockTolerance,
+          clock,
         });
         if (subPayload["iss"] !== authorityId) throw new VerifyError("subordinate statement iss mismatch");
         if (subPayload["sub"] !== current.entityId) throw new VerifyError("subordinate statement sub mismatch");
@@ -328,7 +348,7 @@ export async function verifyTrustChain(
     depth++;
 
     if (advanced.pinnedAnchor) {
-      return finishAtAnchor(advanced.pinnedAnchor, current, path, depth, verifiedKeys, entityId, fetchFn, clockTolerance, assertUrl);
+      return finishAtAnchor(advanced.pinnedAnchor, current, path, depth, verifiedKeys, entityId, fetchFn, clock, assertUrl);
     }
     if (visited.has(norm(advanced.authorityId))) return invalid("authority_hints cycle detected", depth);
     visited.add(norm(advanced.authorityId));
@@ -348,7 +368,7 @@ async function finishAtAnchor(
   verifiedKeys: Record<string, { keys: JWK[] }>,
   subject: string,
   fetchFn: typeof fetch,
-  clockTolerance: number,
+  clock: Clock,
   assertUrl: (u: string) => void,
 ): Promise<ChainResult> {
   verifiedKeys[norm(anchor.entityId)] = anchor.jwks;
@@ -361,7 +381,7 @@ async function finishAtAnchor(
       const r = await fetchFn(url);
       if (r.ok) {
         const jwt = await r.text();
-        const { payload } = await verifyAgainstJwks(jwt, anchor.jwks, { typ: ENTITY_TYP, clockTolerance });
+        const { payload } = await verifyAgainstJwks(jwt, anchor.jwks, { typ: ENTITY_TYP, clock });
         const tmi = payload["trust_mark_issuers"] as Record<string, string[]> | undefined;
         if (tmi) trustMarkIssuers = tmi;
       }
@@ -419,6 +439,7 @@ export async function verifyTrustMark(
     trustAnchors: opts.trustAnchors,
     ...(opts.fetchFn ? { fetchFn: opts.fetchFn } : {}),
     ...(opts.clockTolerance !== undefined ? { clockTolerance: opts.clockTolerance } : {}),
+    ...(opts.currentDate ? { currentDate: opts.currentDate } : {}),
     ...(opts.maxDepth !== undefined ? { maxDepth: opts.maxDepth } : {}),
     ...(opts.assertUrl ? { assertUrl: opts.assertUrl } : {}),
   });
@@ -427,7 +448,7 @@ export async function verifyTrustMark(
   // 2. Verify the mark with the issuer's CHAIN-RESOLVED keys (never jku).
   const issuerKeys = chain.verifiedKeys?.[norm(issuer)];
   try {
-    await verifyAgainstJwks(markJws, issuerKeys, { typ: TRUST_MARK_TYP, clockTolerance: opts.clockTolerance ?? 60 });
+    await verifyAgainstJwks(markJws, issuerKeys, { typ: TRUST_MARK_TYP, clock: clockOf(opts) });
   } catch (err) {
     const m = (err as Error).message;
     return fail(m.includes("expired") ? "trust mark expired" : `trust mark signature/typ invalid: ${m}`);
@@ -513,7 +534,7 @@ export async function fetchAnchorDescriptor(
   const jwks = payload["jwks"] as { keys: JWK[] } | undefined;
   if (!jwks?.keys?.length) throw new Error(`anchor ${entityId} EC has no jwks`);
   // Confirm the EC is self-consistent (self-signed by a listed key).
-  await verifyAgainstJwks(jwt, jwks, { typ: ENTITY_TYP });
+  await verifyAgainstJwks(jwt, jwks, { typ: ENTITY_TYP, clock: clockOf({}) });
   const trustMarkIssuers = payload["trust_mark_issuers"] as Record<string, string[]> | undefined;
   return { entityId, jwks, ...(trustMarkIssuers ? { trustMarkIssuers } : {}) };
 }

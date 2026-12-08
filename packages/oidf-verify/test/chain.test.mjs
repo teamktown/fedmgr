@@ -116,6 +116,23 @@ test("expired leaf entity configuration → INVALID", async () => {
   assert.equal(r.state, "INVALID");
 });
 
+test("currentDate: an archived chain verifies as of its validity window, and only then", async () => {
+  // Statements valid 2h ago → 1h ago (expired now). Replaying "as of 90 min ago"
+  // must be VALID; replaying now must still fail. (Like jose, the verifier does
+  // not reject a future iat — only exp/nbf bound the window.)
+  const ta = await makeEntity("https://ta.example");
+  const leaf = await makeEntity("https://mcp.example");
+  const fed = federation();
+  const win = { iat: past(7200), exp: past(3600) };
+  fed.setConfig(ta.entityId, await entityConfig(ta, { authorityHints: [], ...win }));
+  fed.setConfig(leaf.entityId, await entityConfig(leaf, { authorityHints: [ta.entityId], ...win }));
+  fed.setSubordinate(ta.entityId, leaf.entityId, await subordinateStatement(ta, leaf, win));
+  const opts = { trustAnchors: [pin(ta)], fetchFn: fed.fetchFn };
+  const asOf = new Date((past(5400)) * 1000);
+  assert.equal((await verifyTrustChain(leaf.entityId, { ...opts, currentDate: asOf })).state, "VALID");
+  assert.equal((await verifyTrustChain(leaf.entityId, opts)).state, "INVALID");
+});
+
 test("unpinned anchor: a leaf under a self-asserted TA that is NOT pinned → INVALID (no TOFU)", async () => {
   // Even though the chain is internally consistent, the anchor key was never
   // pinned out-of-band, so trust cannot be established. Finding #2.

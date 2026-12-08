@@ -94,6 +94,13 @@ test("expired trust mark → INVALID", async () => {
   assert.match(r.message, /expir/i);
 });
 
+test("currentDate: an expired mark replays VALID as of its validity window (archived evidence)", async () => {
+  const { tmi, leaf, fed, anchor } = await taWithTmi();
+  const mark = await trustMark(tmi, leaf.entityId, { trustMarkType: MARK_TYPE, iat: past(7200), exp: past(3600) });
+  const r = await verifyTrustMark(mark, { trustAnchors: [anchor], fetchFn: fed.fetchFn, currentDate: new Date(past(5400) * 1000) });
+  assert.equal(r.state, "VALID", r.message);
+});
+
 test("wrong typ (not trust-mark+jwt) → INVALID (finding #3)", async () => {
   const { tmi, leaf, fed, anchor } = await taWithTmi();
   const mark = await trustMark(tmi, leaf.entityId, { trustMarkType: MARK_TYPE, typ: "JWT" });
