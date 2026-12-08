@@ -90,18 +90,22 @@ Do this split *before* the org move so nothing personal rides along.
 ## 1. Land the work on `main` (only after §4 and the §5 release-gating items)
 
 All current work lives on `codex/refactor-docker-compose-for-trust-anchor-implementation`
-— **99 commits ahead of `main`, 0 behind** (a clean fast-forward; recounted
-2026-11-12, still 99 at `45feb02` on 2026-12-06). This is the "great work"; it
-becomes `main`.
+— it must be **0 commits behind `main`** (a clean fast-forward). This is the
+"great work"; it becomes `main`. The ahead count grows with every commit, so
+count it on the day rather than trusting a number written here (it was 99 on
+2026-11-12):
 
 ```bash
+git rev-list --count origin/main..HEAD   # ahead: the commits that will land
+git rev-list --count HEAD..origin/main   # behind: must be 0
+
 # origin must already point at letsfederate/fedmgr (§4)
 git checkout main
 git merge --ff-only codex/refactor-docker-compose-for-trust-anchor-implementation
 git push origin main     # ⚠️ this triggers release.yml → the FIRST npm publish, from letsfederate.
 ```
 
-Do **not** squash the 99 commits — they are the provenance trail (each records
+Do **not** squash these commits — they are the provenance trail (each records
 what was verified and how), which is load-bearing for a trust project.
 
 ## 2. Branch triage (assessed 2026-07-13, re-verified 2026-11-12)
@@ -120,7 +124,7 @@ Ages relative to `main` (2025-10-21). "ahead/behind" = commits vs `main`.
 
 | Branch | ahead | behind | Verdict | Why |
 |---|---:|---:|---|---|
-| `codex/refactor-docker-compose-for-trust-anchor-implementation` | 99 | 0 | **→ becomes `main`** | all current work; the merge above |
+| `codex/refactor-docker-compose-for-trust-anchor-implementation` | 99 (on 2026-11-12; recount per §1) | 0 | **→ becomes `main`** | all current work; the merge above |
 | `feat/uplift-tdd` | 17 | 0 | **archive as tag, delete** | original lineage of the increment/TDD work — its every "unique" file (fedmgr-cli, examples/lab, monolith Dockerfiles, validate-url.ts, the OIDF skill doc) was **renamed/moved/consolidated** by our restructure; content is superseded, not lost. Verified by tree-diff. |
 | `feat-v0.8.1-improved-secrets` | 1 | 2 | **delete** | the 1 unique commit adds an **empty** `.vscode/mcp.json.example` — no content |
 | `coderabbitai/docstrings/WAdH…` | 1 | 79 | **delete** | docstrings on `src/server/mcp-server.js` — the deleted monolith; file no longer exists |
@@ -194,7 +198,8 @@ access do not reliably carry over (see §5). GHCR packages already pushed to
 parent link, which needs GitHub support to detach. It also disables Actions by
 default, leaves secrets, issues and PRs behind, and gives no redirect.
 
-Note: none of the 99 commits are signed (checked 2026-11-12), so authorship
+Note: none of the branch's commits are signed (checked 2026-11-12, at 99
+commits; later ones are unsigned too), so authorship
 rests on git metadata only. If you want signed commits, turn on SSH/GPG
 signing before the first release from `letsfederate`. Do not re-sign the
 existing commits, because that rewrites them.
@@ -202,7 +207,7 @@ existing commits, because that rewrites them.
 **Option B — Fresh repo from the snapshot (clean slate, loses history).**
 Create empty `letsfederate/fedmgr`, then from the tarball tree:
 `git init && git add -A && git commit -m "chore: import fedmgr" && git push`.
-Only choose this if you deliberately want to drop the 99-commit provenance —
+Only choose this if you deliberately want to drop the branch's commit provenance —
 the `.bundle` from the snapshot step still preserves it out-of-band.
 
 Either way, the URL rewrite in manifests/docs is already done (commit
