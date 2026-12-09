@@ -93,6 +93,7 @@ changes the counts.
 | `ledger.jsonl`, `ledger-tampered.jsonl` | The ledger, and the tampered copy used to show detection |
 | `register-findings.json`, `diff-v1-v2.json`, `results.json` | Derived outputs (readable) |
 | `MANIFEST.sha256` | Hashes of all of the above |
+| `diagram/isc-speedrun-test-diagram.{pdf,png,html}` | One-page (US Letter) overview of the test: inputs, lab steps, verification. Not in the manifest; the HTML is the source, rendered with headless Chrome `--print-to-pdf` |
 
 ## What is simulated
 
