@@ -1,4 +1,4 @@
-# gitleaks config: the default ruleset plus ONE narrow allowlist.
+# gitleaks config: the default ruleset plus narrow, per-file allowlists.
 #
 # docs/history/evidence/isc-speedrun/ is published audit evidence: signed OpenID
 # Federation entity statements, trust marks, requirement sets and ledger entries
@@ -14,3 +14,16 @@ useDefault = true
 description = "ISC speed-run evidence: public signed OIDF statements / trust marks (JWS)"
 targetRules = ["jwt"]
 paths = ['''^docs/history/evidence/isc-speedrun(-repro-[0-9-]+)?/''']
+
+# A test fixture: a hand-made, deliberately tampered entity statement that the
+# chain verifier must reject. Public claims, fake signature, no key material.
+[[allowlists]]
+description = "ta-server chain-verifier test: tampered JWS fixture"
+targetRules = ["jwt"]
+paths = ['''^services/ta-server/test/chain-verifier\.test\.mjs$''']
+
+# Documentation placeholder: `<ta.pub.jwk>` stands for a public JWK.
+[[allowlists]]
+description = "waypoint README: WAYPOINT_ANCHOR_JWKS example with a placeholder"
+targetRules = ["generic-api-key"]
+paths = ['''^services/waypoint/README\.md$''']
