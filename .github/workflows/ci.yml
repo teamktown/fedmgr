@@ -35,39 +35,7 @@ jobs:
       - name: Build all packages
         run: npm run build -ws --if-present
 
-      - name: Run package tests with JUnit output
-        run: ./scripts/test-report.sh
-
-      - name: Upload test results
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: test-results-node-${{ matrix.node }}
-          path: test-results/
-          retention-days: 30
-
-  # ── Legacy Jest tests ─────────────────────────────────────────────────────
-  legacy-tests:
-    name: Legacy Jest tests (Node ${{ matrix.node }})
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: ["22.x", "24.x", "26.x"]
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Setup Node.js ${{ matrix.node }}
-        uses: actions/setup-node@v4
-        with:
-          node-version: ${{ matrix.node }}
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run legacy test suite
+      - name: Run the test suite (structure guards + every workspace)
         run: npm test
         env:
           CI: "true"
