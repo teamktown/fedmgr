@@ -64,6 +64,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix: ${{ fromJson(needs.matrix-setup.outputs.matrix) }}
+    # `secrets` is not available in step-level `if:`, so expose only whether it is set.
+    env:
+      HAS_TMI_KEY: ${{ secrets.TMI_PRIV_JWE != '' }}
 
     steps:
       - uses: actions/checkout@v4
@@ -175,11 +178,11 @@ jobs:
       #
       # If TMI_PRIV_JWE is not set, this step is skipped (trustmark not attached).
       - name: Setup fedmgr CLI
-        if: ${{ secrets.TMI_PRIV_JWE != '' }}
+        if: env.HAS_TMI_KEY == 'true'
         run: npm ci && npm run build -w @letsfederate/fedmgr
 
       - name: Decrypt TMI key to tmpfs
-        if: ${{ secrets.TMI_PRIV_JWE != '' }}
+        if: env.HAS_TMI_KEY == 'true'
         env:
           TMI_PRIV_JWE: ${{ secrets.TMI_PRIV_JWE }}
           TMI_JWE_PASSPHRASE: ${{ secrets.TMI_JWE_PASSPHRASE }}
@@ -194,7 +197,7 @@ jobs:
           echo "TMI_KEY=/dev/shm/tmi-ci/tmi.priv.jwk" >> "$GITHUB_ENV"
 
       - name: Issue trustmark for ${{ matrix.service }}
-        if: ${{ secrets.TMI_PRIV_JWE != '' }}
+        if: env.HAS_TMI_KEY == 'true'
         id: trustmark
         env:
           DIGEST: ${{ steps.build.outputs.digest }}
@@ -223,7 +226,7 @@ jobs:
           echo "$JWS" > trustmark-${{ matrix.service }}.jws
 
       - name: Attach trustmark attestation
-        if: ${{ secrets.TMI_PRIV_JWE != '' && steps.trustmark.outputs.jws != '' }}
+        if: env.HAS_TMI_KEY == 'true' && steps.trustmark.outputs.jws != ''
         env:
           DIGEST: ${{ steps.build.outputs.digest }}
         run: |
