@@ -37,8 +37,7 @@ OpenBao support now lives in `packages/kms/src/providers/openbao.ts` as a Transi
 Run the provider tests with:
 
 ```bash
-npm run build -w @letsfederate/kms
-npm test -w @letsfederate/kms -- --runInBand
+npm test -w @letsfederate/kms
 ```
 
 ## MCP trust-circle provisioning
@@ -55,19 +54,18 @@ The MCP server exposes this as the `provision_mcp_trust_circle` tool so Claude C
 Run the MCP convergence tests with:
 
 ```bash
-npm run build -w @letsfederate/fedmgr-mcp
-npm test -w @letsfederate/fedmgr-mcp -- --runInBand
+npm test -w @letsfederate/fedmgr-mcp
 ```
 
 ## Acceptance checks
 
-Use the convergence script to exercise the OpenBao provider and MCP provisioning tests:
+Run both workspaces to exercise the OpenBao provider and MCP provisioning tests (each builds itself first):
 
 ```bash
-npm run test:convergence
+npm test -w @letsfederate/kms -w @letsfederate/fedmgr-mcp
 ```
 
-Expected coverage of the convergence tests:
+What these tests cover:
 
 - OpenBao/Vault Transit-compatible signing has public JWKS and no private fields.
 - OpenBao/Vault Transit aliases are resolved by `createProvider()`.

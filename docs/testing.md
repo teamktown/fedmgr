@@ -1,388 +1,156 @@
-# Testing Guide — fedmgr
+# Testing
 
-> The suite runs per-package via `node --test`. For the current counts run
-> `npm test` (exact numbers drift with every change, so they are not pinned here).
-> HSM integration tests are gated behind `SOFTHSM2_MODULE`.
+How fedmgr is tested, how to run each layer, and what "green" means. Last refreshed 2026-12-08, on Node 24.
 
----
+## 1. The layers
 
-## 1. Test Philosophy
+| Layer | What it proves | Command | Needs |
+|---|---|---|---|
+| **Structure guards** | Repo shape: workspaces, no package depends on a service, Dockerfiles in SSC reach, durable lab state, no tracked private keys | `npm run test:structure` | Node |
+| **Package tests** | Each workspace's unit and in-process integration tests (`node:test`) | `npm test` | Node |
+| **HSM tests** | `Pkcs11Provider` against a real PKCS#11 token | `npm run test:hsm -w @letsfederate/kms` | SoftHSM2 + `pkcs11js` (§4) |
+| **Lab durability** | TA state survives `down` → `up` with real containers | `deploy/lab/verify-durability.sh` | Docker |
+| **Scenario run** | End-to-end federation over HTTPS in the lab, with signed evidence | `scripts/isc-speedrun/run.mjs` | Docker + lab |
+| **Offline evidence check** | Archived evidence still verifies, with no network | `scripts/isc-speedrun/verify.mjs <dir>` | Node |
+| **Supply-chain scan** | SSC gate: secrets, deps, IaC, Dockerfiles, SBOM | `npm run scan` | scanners (`SSC/scripts/install-sectools.sh`) |
 
-- **Test-first (TDD)** — tests are written before implementation.
-- **Hermetic** — unit/integration tests create their own keys, servers, and state. No pre-seeded fixtures on disk.
-- **No mocks for crypto** — JWT signing always uses real ephemeral JWK pairs; never mock the KMS.
-- **Gated HSM tests** — PKCS#11 tests skip unless `SOFTHSM2_MODULE` is set; CI always uses SoftKMS.
-- **Concurrent-safe** — each test file uses a unique `.tmp/<file>/` subdirectory; no shared key paths.
+`npm test` is the gate: CI runs it on Node 22, 24 and 26 (`.github/workflows/ci.yml`). The other layers are run by
+hand when the area they cover changes.
 
----
-
-## 2. Test Categories
-
-| Category | Runner | Location | When run |
-|----------|--------|----------|----------|
-| **Package unit/integration** | `node --test` | `packages/*/test/` | `npm test` in package or `scripts/test-report.sh` |
-| **Legacy integration** | Jest | `scripts/tests/` | `npm test` (root) |
-| **HSM integration** | `node --test` | `packages/kms/test/pkcs11.test.mjs` | Only when `SOFTHSM2_MODULE` is set |
-| **E2E CLI** | Jest | `scripts/tests/e2e/cli-federation-workflow.test.js` | `npm test` (root) |
-| **Security** | Jest | `scripts/tests/security/` | `npm test` (root) |
-
----
-
-## 3. Directory Structure
-
-```
-fedmgr/
-├── packages/
-│   ├── kms/
-│   │   └── test/
-│   │       ├── softkms.test.mjs      # 7 tests: SoftKmsProvider (always run)
-│   │       └── pkcs11.test.mjs       # 8 tests: Pkcs11Provider (skip if no SOFTHSM2_MODULE)
-│   └── ta-server/
-│       └── test/
-│           ├── ta-server.test.mjs         # 13 tests: SubordinateRegistry + signSubordinateStatement
-│           ├── trust-mark-status.test.mjs # 8 tests: unit + HTTP
-│           ├── chain-verifier.test.mjs    # 8 tests: trust chain traversal
-│           ├── intermediates.test.mjs     # 6 tests: isIntermediate() + registry
-│           ├── federation-list.test.mjs   # 11 tests: /federation_list HTTP + filters
-│           └── file-registry.test.mjs     # 8 tests: FileSubordinateRegistry persistence
-│
-├── scripts/
-│   ├── tests/
-│   │   ├── unit/           # Jest: server + CLI unit tests (legacy)
-│   │   ├── integration/    # Jest: federation endpoint integration
-│   │   ├── e2e/            # Jest: CLI workflow E2E (workspace-isolated)
-│   │   └── security/       # Jest: token validation security
-│   └── test-report.sh      # Runs all package tests with dual spec+JUnit output
-│
-└── test-results/           # Generated output (gitignored files; directory tracked)
-    ├── kms.junit.xml        # JUnit XML for kms
-    ├── ta-server.junit.xml  # JUnit XML for ta-server
-    ├── kms-hsm.junit.xml    # JUnit XML for Pkcs11Provider (only when HSM run)
-    ├── kms.log              # Spec output for kms
-    ├── ta-server.log        # Spec output for ta-server
-    └── summary.log          # Pass/fail/skip totals per run
-```
-
----
-
-## 4. Running Tests
-
-### 4.1 Package tests (standard)
+## 2. Running the package tests
 
 ```bash
-# All packages with dual spec+JUnit output → test-results/
-./scripts/test-report.sh
-
-# Single package:
-cd packages/kms && npm test
-cd services/ta-server && npm test
-
-# Single package with JUnit output:
-cd packages/kms       && npm run test:report
-cd services/ta-server && npm run test:report
-
-# Root (Jest legacy + security):
-npm test
+npm ci
+npm test                                        # structure guards, then every workspace
+npm test -w @letsfederate/oidf-verify           # one workspace
+node --test packages/fedmgr/test/ca.test.mjs    # one file
+node --test --test-name-pattern="currentDate" packages/oidf-verify/test/*.test.mjs   # filter by name
 ```
 
-### 4.2 HSM integration tests (native SoftHSM2)
+Each workspace's `test` script is `node --test test/*.test.mjs`. Packages with a `pretest` build themselves first, so
+a stale `dist/` is not a source of false results.
 
-> **Why native, not Docker?**
-> In devcontainer environments (Codespaces, VS Code Remote), Docker uses `overlayfs` as its
-> storage driver. Launching any container — even `docker run node:22-slim echo test` — fails with
-> `invalid argument` when Docker tries to mount an overlay layer on top of the existing overlay
-> filesystem (nested overlayfs is not supported). There is no simple workaround without restarting
-> the Docker daemon with a different storage driver (`vfs` or `fuse-overlayfs`).
->
-> **Native SoftHSM2 is faster, simpler, and environment-agnostic.** The `SOFTHSM2_MODULE` guard
-> means `pkcs11.test.mjs` skips cleanly in CI and environments without SoftHSM2.
-> `docker-compose.softhsm-test.yml` remains valid for bare-Linux hosts and GitHub Actions.
-
-**One-time setup:**
+**JUnit output**, when a tool wants it:
 
 ```bash
-# 1. Install SoftHSM2 (Debian/Ubuntu):
+mkdir -p test-results
+node --test --test-reporter=spec --test-reporter-destination=stdout \
+     --test-reporter=junit --test-reporter-destination=test-results/oidf-verify.junit.xml \
+     packages/oidf-verify/test/*.test.mjs
+```
+
+The generated files in `test-results/` are gitignored.
+
+## 3. Current status (2026-12-08, Node 24, ha5)
+
+| Workspace | Tests | Pass | Skip | Skip reason |
+|---|---:|---:|---:|---|
+| structure guards (`test/`) | 9 | 9 | 0 | |
+| `@letsfederate/fedmgr` | 51 | 50 | 1 | `cosign` not installed |
+| `@letsfederate/fedmgr-mcp` | 37 | 37 | 0 | |
+| `@letsfederate/fedvec` | 5 | 5 | 0 | |
+| `@letsfederate/kms` | 35 | 27 | 8 | `SOFTHSM2_MODULE` not set (HSM tests) |
+| `@letsfederate/obs` | 8 | 8 | 0 | |
+| `@letsfederate/oidf-verify` | 28 | 28 | 0 | |
+| `@letsfederate/ssc-attest` | 10 | 10 | 0 | |
+| `@letsfederate/ta-server` | 74 | 74 | 0 | |
+| `@letsfederate/tmi-server` | 18 | 18 | 0 | |
+| `@letsfederate/waypoint` | 30 | 30 | 0 | |
+| `@letsfederate/site` | 26 | 26 | 0 | |
+| **Total** | **331** | **322** | **9** | **0 failures** |
+
+A skip is a guard, not a pass. Each one names the missing tool in its message. Any failure is a regression.
+
+## 4. HSM tests (SoftHSM2)
+
+`pkcs11js` is a native addon and is not a declared dependency of `@letsfederate/kms`. Without it, and without
+`SOFTHSM2_MODULE`, the 8 HSM tests skip and everything else runs.
+
+One-time setup (Debian/Ubuntu):
+
+```bash
 sudo apt-get install -y softhsm2 opensc
+npm install --no-save pkcs11js -w @letsfederate/kms      # needs a C toolchain
 
-# 2. Install pkcs11js native addon into the kms package:
-cd packages/kms && npm install pkcs11js
+mkdir -p ~/.softhsm2/tokens
+printf 'directories.tokendir = %s\nobjectstore.backend = file\n' ~/.softhsm2/tokens > ~/.softhsm2/softhsm2.conf
+export SOFTHSM2_CONF=~/.softhsm2/softhsm2.conf
+export SOFTHSM2_MODULE=$(find /usr -name libsofthsm2.so 2>/dev/null | head -1)
 
-# 3. Locate the library (pick whichever exists):
-find /usr -name "libsofthsm2.so" 2>/dev/null
-# Typical: /usr/lib/softhsm/libsofthsm2.so
-# Alt:     /usr/lib/x86_64-linux-gnu/softhsm/libsofthsm2.so
-
-# 4. Initialise a SoftHSM2 token:
-mkdir -p /tmp/softhsm2/tokens
-cat > /tmp/softhsm2.conf <<'EOF'
-directories.tokendir = /tmp/softhsm2/tokens
-objectstore.backend = file
-EOF
-export SOFTHSM2_CONF=/tmp/softhsm2.conf
-softhsm2-util --init-token --slot 0 --label "test-token" \
-  --pin testpin --so-pin soadmin
-
-# 5. Generate an EC P-256 signing key:
-pkcs11-tool --module /usr/lib/softhsm/libsofthsm2.so \
-  --login --pin testpin \
-  --keypairgen --key-type EC:prime256v1 \
-  --label kms-test-key --id 01
+softhsm2-util --init-token --free --label test-token --pin testpin --so-pin soadmin
+pkcs11-tool --module "$SOFTHSM2_MODULE" --login --pin testpin \
+  --keypairgen --key-type EC:prime256v1 --label kms-test-key --id 01
 ```
 
-**Run:**
+Run:
 
 ```bash
-SOFTHSM2_CONF=/tmp/softhsm2.conf \
-SOFTHSM2_MODULE=/usr/lib/softhsm/libsofthsm2.so \
-PKCS11_PIN=testpin \
-PKCS11_KEY_LABEL=kms-test-key \
-  cd packages/kms && npm run test:hsm
-
-# With JUnit output:
-SOFTHSM2_CONF=/tmp/softhsm2.conf \
-SOFTHSM2_MODULE=/usr/lib/softhsm/libsofthsm2.so \
-PKCS11_PIN=testpin \
-PKCS11_KEY_LABEL=kms-test-key \
-  ./scripts/test-report.sh
+npm run test:hsm -w @letsfederate/kms      # PKCS11_PIN defaults to testpin, PKCS11_KEY_LABEL to kms-test-key
 ```
 
-### 4.3 Reading persisted results
+There is also a containerized path for hosts where Docker works normally: `deploy/lab/docker-compose.softhsm-test.yml`.
+It fails inside devcontainers, because nested overlayfs mounts are not supported. Use the native setup there.
+
+## 5. Lab and end-to-end tests
+
+Bring the lab up first. Under rootless Docker, set `DOCKER_HOST` (see [dev/running.md](dev/running.md)).
 
 ```bash
-# Human-readable spec output from last run:
-cat test-results/ta-server.log
-cat test-results/kms-hsm.log
-
-# Pass/fail summary:
-cat test-results/summary.log
-
-# JUnit XML — open in IntelliJ / VS Code Test Explorer, or use with:
-# GitHub Actions: actions/upload-artifact → test-results/*.junit.xml
+deploy/lab/up.sh
+deploy/lab/verify-durability.sh          # exit 0 = the TA db survived down → up
 ```
 
-### 4.4 Run a single test file or filter by name
+**The ISC speed run** is the full end-to-end scenario. It covers register import, a signed requirement set, AIA
+assessment, a hash-chained ledger with tamper detection, trust marks, waypoint admit and refuse, and an amendment
+cycle. It writes signed evidence and checks it offline:
 
 ```bash
-# Single file:
-cd services/ta-server
-node --test --test-reporter=spec test/chain-verifier.test.mjs
-
-# Filter by name pattern:
-node --test --test-name-pattern="resolves a 3-entity" test/chain-verifier.test.mjs
+node scripts/isc-speedrun/run.mjs --csv <register.csv> --aia <aia.docx> --out /tmp/isc-run
+node scripts/isc-speedrun/verify.mjs /tmp/isc-run                       # expect 42/42, exit 0
+node scripts/isc-speedrun/verify.mjs docs/history/evidence/isc-speedrun # the committed evidence
 ```
 
----
+`verify.mjs` disables network access and replays every signature as of the run's own timestamp, using
+`currentDate` in `@letsfederate/oidf-verify`, so archived evidence keeps verifying after its statements expire. The
+inputs, hashes and negative tests are in [history/evidence/isc-speedrun/README.md](history/evidence/isc-speedrun/README.md).
 
-## 5. Test Suite Status (2026-03-16)
+## 6. Conventions for writing tests
 
-### Package tests (`node:test`)
+- **Runner:** `node:test` and `node:assert/strict` only. No Jest and no Babel.
+- **Per-file temp directories.** `node --test` runs files in parallel. A file that writes to disk uses its own
+  subdirectory (`test/.tmp/<file-name>/`), never a shared one. `.tmp/` is gitignored.
+- **Keys and fixtures at module level.** Generate keys and sign fixtures with top-level `await`, not inside
+  `test()` callbacks, so tests in one file cannot race on shared fixtures.
+- **No network.** Chain and mark tests inject a `fetchFn` backed by an in-memory `Map<url, jwt>`. Tests that need
+  a real server bind to `127.0.0.1` on port 0.
+- **Time.** To test expiry, use `currentDate` (verifier) or sign with explicit `iat` and `exp`. Do not sleep. jose
+  does not reject a future `iat`, so do not assert on that.
+- **Guard optional tools with a skip that names them**, e.g. `{ skip: !process.env.SOFTHSM2_MODULE && "SOFTHSM2_MODULE not set" }`.
+  A missing tool never fails the suite.
+- **Trust chains go up through `authority_hints`, not `iss`.** Entity configurations are self-signed
+  (`iss === sub`), so following `iss` loops.
+- **Isolate CLI state.** CLI tests pass explicit temp paths to the code under test and never write under the real
+  `$HOME`.
 
-| Package | File | Tests | Pass | Skip | Notes |
-|---------|------|-------|------|------|-------|
-| `kms` | `softkms.test.mjs` | 7 | 7 | 0 | Always run |
-| `kms` | `pkcs11.test.mjs` | 8 | **8\*** | 8 | \*With `SOFTHSM2_MODULE`; else all skip |
-| `ta-server` | `ta-server.test.mjs` | 13 | 13 | 0 | |
-| `ta-server` | `trust-mark-status.test.mjs` | 8 | 8 | 0 | Unit + HTTP |
-| `ta-server` | `chain-verifier.test.mjs` | 8 | 8 | 0 | Mock fetchFn |
-| `ta-server` | `intermediates.test.mjs` | 6 | 6 | 0 | |
-| `ta-server` | `federation-list.test.mjs` | 11 | 11 | 0 | Filter + pagination |
-| `ta-server` | `file-registry.test.mjs` | 8 | 8 | 0 | Persistence |
-| **Total** | | **69** | **69** | **8\*** | |
+## 7. PKCS#11 gotchas (kms)
 
-### Legacy tests (Jest)
+| Gotcha | Detail |
+|---|---|
+| Object classes | `CKO_PUBLIC_KEY = 2`, `CKO_PRIVATE_KEY = 3`. Swapping them finds nothing. |
+| Template values | Pass plain numbers and strings to `pkcs11js`, not Buffers. A Buffer is silently ignored for numeric attributes. |
+| `CKM_ECDSA` | Input is the **hash**, not the message. Output is raw `R‖S` (64 bytes for P-256), not DER, so it is ready for JWS. |
+| No `CKM_ECDSA_SHA256` in SoftHSM2 | It throws `CKR_MECHANISM_INVALID`. Pre-hash in code and use `CKM_ECDSA`. |
+| Repeated init/login | `CKR_CRYPTOKI_ALREADY_INITIALIZED` (401) and `CKR_USER_ALREADY_LOGGED_IN` (256) are per process. Catch them and continue. |
+| `C_Sign` arity | `pkcs11js` needs 3 arguments: `C_Sign(session, data, Buffer.allocUnsafe(128))`. |
+| Debug "no private key found" | `pkcs11-tool --module "$SOFTHSM2_MODULE" --login --pin "$PKCS11_PIN" --list-objects`, then check the label. |
 
-| Suite | Pass | Fail | Notes |
-|-------|------|------|-------|
-| `unit/*` | 38 | 0 | |
-| `integration/*` | 31 | 0 | |
-| `e2e/cli-federation-workflow` | 12 | 0 | workspace-isolated |
-| `e2e/federation-workflow` | 0 | **1** | pre-existing — needs live servers on :9001-9003 |
-| `security/*` | all | 0 | |
-| **Total** | **≈129** | **1** | |
+## 8. CI
 
----
+`.github/workflows/ci.yml` runs on pushes to `main`, `feat/**` and `fix/**`, and on PRs to `main`:
 
-## 6. Key Conventions
+- **Package tests:** `npm ci`, build, then `npm test` on Node 22, 24 and 26.
+- **TypeScript type-check:** build on Node 22.
+- **SBOM:** generated on `main` only, after the package tests pass.
 
-### 6.1 Concurrent-safe temp files
-
-`node --test` runs test files concurrently in worker threads. Each file that writes keys to
-disk **must** use a file-specific subdirectory:
-
-```js
-// BAD — shared across concurrent test files → race condition
-const TMP = new URL('./.tmp/', import.meta.url).pathname;
-
-// GOOD — unique per file
-const TMP = new URL('./.tmp/chain-verifier/', import.meta.url).pathname;
-const TMP = new URL('./.tmp/file-reg/',       import.meta.url).pathname;
-```
-
-### 6.2 Module-level key generation for multi-fixture tests
-
-For tests that sign multiple JWTs (e.g. chain-verifier builds 2- and 3-entity chains),
-generate ALL keys and sign ALL fixtures at module level (`top-level await`), not inside
-`test()` callbacks. This avoids mid-test write conflicts.
-
-### 6.3 Mock ordering (Jest legacy)
-
-`jest.mock()` must appear before any `require()`. Without Babel hoisting, modules load with
-real dependencies if `jest.mock()` runs after `require()`.
-
-### 6.4 E2E workspace isolation
-
-CLI E2E tests must set these vars to avoid touching the real workspace:
-
-```js
-process.env.FEDMGR_HOME           = testDir;
-process.env.FEDMGR_FEDERATIONS_DIR = `${testDir}/federations`;
-process.env.FEDMGR_FED_REG         = `${testDir}/data/fed-reg`;
-process.env.FEDMGR_FED_REG_FILE    = `${testDir}/data/fed-reg/registry.json`;
-```
-
-### 6.5 Trust chain traversal — `authority_hints`, not `iss`
-
-All self-signed entity statements have `iss === sub === entityId`. Following `iss` to find
-a parent entity loops back to the same node. Upward traversal uses `authority_hints[0]`.
-
----
-
-## 7. Gotchas
-
-### 7.1 `CKO_PUBLIC_KEY` is `2`, not `3`
-
-`CKO_PRIVATE_KEY = 3`, `CKO_PUBLIC_KEY = 2`. Swapping them causes key searches to find nothing
-(or find the wrong key type). Always verify:
-
-```bash
-node -e "const p=require('pkcs11js'); console.log('pub:', p.CKO_PUBLIC_KEY, 'priv:', p.CKO_PRIVATE_KEY)"
-# → pub: 2 priv: 3
-```
-
-### 7.2 pkcs11js template attribute format
-
-pkcs11js marshals attribute values internally. Pass plain numbers and strings — **not Buffers**:
-
-```js
-// WRONG — Buffer is silently ignored for numeric types:
-{ type: CKA_CLASS, value: Buffer.from([0, 0, 0, 2]) }
-
-// CORRECT:
-{ type: CKA_CLASS, value: 2 }
-{ type: CKA_LABEL, value: "my-key-label" }
-```
-
-### 7.3 `CKM_ECDSA` output format and input contract
-
-- **Output**: raw **R||S** (64 bytes for P-256). NOT DER. No `SEQUENCE { r INTEGER, s INTEGER }`.
-- **Input**: the **hash** of the message, not the message itself.
-
-For JWS ES256 with `CKM_ECDSA`:
-
-```js
-const hash = crypto.createHash('sha256').update(signingInput).digest();
-const rawRS = pkcs11.C_Sign(session, hash, Buffer.allocUnsafe(128));
-// rawRS is ready for base64url encoding — no DER conversion needed.
-```
-
-### 7.4 SoftHSM2 does not support `CKM_ECDSA_SHA256`
-
-SoftHSM2 2.6.1 only advertises `ECDSA` (raw), not `ECDSA-SHA256`. Using `0x1043` throws
-`CKR_MECHANISM_INVALID`. Pre-hash in application code instead (see §7.3).
-
-Check supported mechanisms:
-```bash
-pkcs11-tool --module "$SOFTHSM2_MODULE" --list-mechanisms | grep -i ecdsa
-```
-
-### 7.5 `C_Initialize` and `C_Login` cross-session errors
-
-| Error | Code | Cause | Fix |
-|-------|------|-------|-----|
-| `CKR_CRYPTOKI_ALREADY_INITIALIZED` | 401 | Second `C_Initialize()` call per process | Catch code 401, continue |
-| `CKR_USER_ALREADY_LOGGED_IN` | 256 | Token login state is shared across all sessions in a process | Catch code 256, continue |
-
-### 7.6 `C_Sign` requires 3 arguments in pkcs11js
-
-```js
-// WRONG — throws: "Expected 3 arguments, but received 2"
-pkcs11.C_Sign(session, data)
-
-// CORRECT — third arg is the output buffer; pkcs11js returns a slice of it
-const sig = pkcs11.C_Sign(session, data, Buffer.allocUnsafe(128));
-```
-
-### 7.7 Docker in devcontainers — overlayfs limitation
-
-Running Docker inside a devcontainer fails for ANY image:
-
-```
-failed to mount ...: mount source: "overlay", fstype: overlay, err: invalid argument
-```
-
-Root cause: Docker uses overlayfs; the devcontainer host already uses overlayfs; nested
-overlay mounts are not supported without kernel `userxattr` mount option or a different
-storage driver. **Workaround: use native SoftHSM2 (§4.2).** The Docker Compose file
-(`deploy/lab/docker-compose.softhsm-test.yml`) works on:
-- Bare Linux with `overlay2` driver
-- macOS Docker Desktop (uses a Linux VM)
-- GitHub Actions (ubuntu-latest, non-nested)
-
-### 7.8 `pkcs11js` is optional — install manually for HSM testing
-
-`pkcs11js` is not in `packages/kms/package.json` dependencies (it requires native compilation
-and a PKCS#11 library at runtime). Install it manually when needed:
-
-```bash
-cd packages/kms && npm install pkcs11js
-```
-
-CI and the standard `npm test` path work without it (the `import("pkcs11js")` dynamic import
-throws a clear error if missing; all 8 tests skip via the `SOFTHSM2_MODULE` guard).
-
----
-
-## 8. FAQ
-
-**Q: Why does `npm test` (root) pass but `packages/kms` npm test shows 8 skips?**
-A: Root runs Jest (SoftKMS only). The kms package runner also executes `pkcs11.test.mjs`, which
-skips 8 tests when `SOFTHSM2_MODULE` is not set. Expected — Decision 2.
-
-**Q: Can I run chain-verifier tests without a real TA server?**
-A: Yes. `chain-verifier.test.mjs` uses an injectable `fetchFn`. All 8 tests use an in-memory
-`Map<url, jwt>` — no ports opened, no HTTP.
-
-**Q: Why are `test-results/` files gitignored but the directory is tracked?**
-A: Only generated files (`.junit.xml`, `.tap`, `.log`) are gitignored. The directory itself is
-tracked so CI pipelines can write to a known path without creating the directory first. Upload
-JUnit XML as CI artifacts — don't commit them.
-
-**Q: How do I run only one test file?**
-```bash
-cd services/ta-server
-node --test --test-reporter=spec test/chain-verifier.test.mjs
-```
-
-**Q: How do I filter tests by name?**
-```bash
-node --test --test-name-pattern="resolves a 3-entity" test/chain-verifier.test.mjs
-```
-
-**Q: The HSM test fails with `no private key found`. How do I debug?**
-```bash
-pkcs11-tool --module "$SOFTHSM2_MODULE" --login --pin "$PKCS11_PIN" --list-objects
-# Check the label matches PKCS11_KEY_LABEL exactly (default: kms-test-key)
-```
-
-**Q: Can `FileSubordinateRegistry` be used in production?**
-A: For small single-instance deployments, yes. For production with concurrent TA replicas,
-replace with a database-backed registry. The `SubordinateRegistry` base class is the extension point.
-
-**Q: What does `entity_type=intermediate` do in `GET /federation_list`?**
-A: Returns only entities whose registry entry has a
-`metadata.federation_entity.federation_fetch_endpoint` — i.e. entities that themselves have
-subordinates. Detected by `isIntermediate()` in `services/ta-server/src/federation/subordinate-statements.ts`.
-
-**Q: How is `FileSubordinateRegistry` activated?**
-A: Set `TA_REGISTRY_PATH=/path/to/registry.json` when starting `ta-server`. Unset → in-memory
-only (default, data lost on restart).
+Container builds, the SSC scan and releases have their own workflows (`containers.yml`, `daily-scan.yml`,
+`release.yml`).
